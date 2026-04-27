@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Noir</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/component.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">Maison Noir</div>
+
+  <nav class="nav">
+    <a href="#hero">Accueil</a>
+    <a href="#concept">Concept</a>
+    <a href="#menu">Menu</a>
+    <a href="#reservation">Réserver</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <h1>Une expérience culinaire d’exception</h1>
+    <p>Élégance, goût et précision dans chaque détail.</p>
+    <button id="reserveBtn">Réserver une table</button>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section id="concept" class="concept">
+  <h2>Notre vision</h2>
+  <p>
+    Maison Noir propose une cuisine moderne et raffinée,
+    mettant en avant des produits de qualité et un savoir-faire unique.
+  </p>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu">
+  <h2>Menu</h2>
+  <div id="menu-container">
+    <!-- contenu injecté en JS -->
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="gallery">
+  <h2>Galerie</h2>
+  <div class="gallery-grid">
+    <img src="assert/images/plat1.jpg" alt="Plat 1">
+    <img src="assert/images/plat2.jpg" alt="Plat 2">
+    <img src="assert/images/plat3.jpg" alt="Plat 3">
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation" class="reservation">
+  <h2>Réservation</h2>
+
+  <form id="form">
+    <input type="text" id="name" placeholder="Nom" required>
+    <input type="date" id="date" required>
+    <input type="number" id="people" placeholder="Nombre de personnes" required>
+    <button type="submit">Valider</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 Maison Noir - Tous droits réservés</p>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "entrees": [
+    {
+      "name": "Foie gras maison",
+      "price": "18€"
+    },
+    {
+      "name": "Velouté de potimarron truffé",
+      "price": "14€"
+    },
+    {
+      "name": "Carpaccio de Saint-Jacques",
+      "price": "19€"
+    }
+  ],
+
+  "plats": [
+    {
+      "name": "Filet de bœuf sauce truffe",
+      "price": "32€"
+    },
+    {
+      "name": "Saint-Pierre rôti, légumes de saison",
+      "price": "28€"
+    },
+    {
+      "name": "Risotto aux champignons sauvages",
+      "price": "24€"
+    }
+  ],
+
+  "desserts": [
+    {
+      "name": "Fondant chocolat cœur coulant",
+      "price": "12€"
+    },
+    {
+      "name": "Tarte fine aux pommes caramélisées",
+      "price": "10€"
+    },
+    {
+      "name": "Soufflé vanille Bourbon",
+      "price": "13€"
+    }
+  ]
+}
