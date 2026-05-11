@@ -1,0 +1,529 @@
+/* layout.css — Page structure: navbar, hero, section grids, footer */
+
+/* Container — max-width wrapper with horizontal padding */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.container--narrow {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* Navbar — fixed top bar; gains background and border when user scrolls (via .scrolled toggled in main.js) */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.5rem var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--duration-med) var(--ease-smooth),
+              padding var(--duration-med) var(--ease-smooth);
+}
+
+#navbar.scrolled {
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 1rem var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--color-white);
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
+.nav-logo span { color: var(--color-gold); }
+.nav-logo:hover { color: var(--color-gold-light); }
+
+/* Nav links — underline grows from left on hover via pseudo-element width transition */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-sub);
+  position: relative;
+  padding-bottom: 2px;
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transition: width var(--duration-med) var(--ease-expo);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-white);
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Reserve button — gold bordered pill that sits apart from regular nav links */
+.nav-reserve {
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold) !important;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  padding: 0.5rem 1.2rem;
+  transition: background var(--duration-fast) var(--ease-smooth),
+              border-color var(--duration-fast) var(--ease-smooth) !important;
+}
+.nav-reserve:hover {
+  background: rgba(201, 168, 76, 0.08) !important;
+  border-color: var(--color-gold) !important;
+  color: var(--color-gold-light) !important;
+}
+.nav-reserve::after { display: none !important; }
+
+/* Hamburger — visible on mobile only; three bars animate to X when .open is toggled in main.js */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--color-white);
+  transition: transform var(--duration-med) var(--ease-expo),
+              opacity var(--duration-fast) var(--ease-smooth);
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Mobile menu — full-screen overlay toggled by hamburger; centered vertical nav links */
+.nav-mobile {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--color-dark);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-med) var(--ease-smooth);
+}
+.nav-mobile.open {
+  display: flex;
+  opacity: 1;
+  pointer-events: all;
+}
+.nav-mobile a {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-text-sub);
+  transition: color var(--duration-fast);
+}
+.nav-mobile a:hover { color: var(--color-gold); }
+
+/* Hero — full-viewport section with background image and content pinned to bottom-left */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+/* Hero background — starts scaled up and shrinks to 1 on load for a subtle zoom-out effect */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      rgba(10,10,10,0.3) 0%,
+      rgba(10,10,10,0.15) 40%,
+      rgba(10,10,10,0.7) 75%,
+      rgba(10,10,10,0.97) 100%),
+    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover no-repeat;
+  transform: scale(1.05);
+  transition: transform 8s var(--ease-smooth);
+}
+.hero-bg.loaded { transform: scale(1); }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 var(--space-md) var(--space-xl);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Hero text — each element animates in with a staggered delay on page load */
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-gold);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-expo) 0.3s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--color-white);
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-sm);
+  opacity: 0;
+  animation: fadeUp 1s var(--ease-expo) 0.5s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--color-gold-light);
+}
+
+.hero-tagline {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--color-text-sub);
+  letter-spacing: 0.05em;
+  max-width: 480px;
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  animation: fadeUp 1s var(--ease-expo) 0.7s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  opacity: 0;
+  animation: fadeUp 1s var(--ease-expo) 0.9s forwards;
+}
+
+/* Scroll indicator — thin animated line that invites the user to scroll down */
+.hero-scroll {
+  position: absolute;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeIn 1s var(--ease-smooth) 1.4s forwards;
+}
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--color-gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* Section defaults — consistent vertical rhythm across all content sections */
+.section {
+  padding: var(--space-xl) 0;
+}
+.section--dark    { background: var(--color-dark); }
+.section--darker  { background: var(--color-dark-2); }
+
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+.section-header.centered {
+  text-align: center;
+}
+.section-header.centered .section-eyebrow {
+  justify-content: center;
+}
+.section-header.centered .section-eyebrow::before {
+  display: none;
+}
+
+/* Concept grid — image on the left, text on the right; stacks vertically on tablet */
+#concept { padding: var(--space-xl) 0; }
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.concept-image-wrap {
+  position: relative;
+}
+/* Offset border creates depth behind the image without a real shadow */
+.concept-image-wrap::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: 20px;
+  bottom: 20px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  z-index: 0;
+  pointer-events: none;
+}
+.concept-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  filter: brightness(0.85) contrast(1.05);
+}
+
+.concept-text .section-eyebrow { margin-bottom: var(--space-sm); }
+.concept-text h2 { margin-bottom: var(--space-sm); line-height: 1.15; }
+.concept-text p  { margin-bottom: 1.5rem; }
+
+.concept-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* Pillar card — top border becomes full gold on hover to reinforce interactivity */
+.pillar {
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-gold);
+  transition: border-color var(--duration-med);
+}
+.pillar:hover { border-color: var(--color-gold); }
+.pillar-number {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: rgba(201, 168, 76, 0.2);
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.pillar h4 {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin-bottom: 4px;
+}
+.pillar p { font-size: 0.8rem; color: var(--color-text-muted); }
+
+/* Chef grid — image on the left with a badge overlay, text on the right */
+#chef { padding: var(--space-xl) 0; background: var(--color-dark); }
+
+.chef-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.chef-image-wrap { position: relative; }
+.chef-image {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  filter: brightness(0.8) grayscale(0.15);
+}
+
+/* Chef badge — absolute gold square overlapping the bottom-right of the photo */
+.chef-badge {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 120px;
+  height: 120px;
+  background: var(--color-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.chef-badge .badge-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--color-black);
+  line-height: 1;
+}
+.chef-badge .badge-label {
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(10,10,10,0.7);
+}
+
+.chef-text blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-white);
+  border-left: 2px solid var(--color-gold);
+  padding-left: var(--space-md);
+  margin: var(--space-md) 0;
+  line-height: 1.4;
+}
+
+.chef-awards { display: flex; gap: var(--space-md); margin-top: var(--space-md); }
+.award-item  { display: flex; flex-direction: column; gap: 4px; }
+.award-item .award-val {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-gold);
+  line-height: 1;
+}
+.award-item .award-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Gallery — asymmetric CSS grid; items span different column counts for visual weight */
+#gallery { padding: var(--space-xl) 0; overflow: hidden; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  gap: 12px;
+}
+
+.gallery-item { overflow: hidden; position: relative; }
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-smooth), filter 0.5s var(--ease-smooth);
+  filter: brightness(0.85);
+}
+.gallery-item:hover img { transform: scale(1.04); filter: brightness(1); }
+
+/* Column spans define the asymmetric layout — different widths create visual hierarchy */
+.gallery-item--1 { grid-column: 1/6;  grid-row: 1; aspect-ratio: 4/3; }
+.gallery-item--2 { grid-column: 6/9;  grid-row: 1; aspect-ratio: 3/4; }
+.gallery-item--3 { grid-column: 9/13; grid-row: 1; aspect-ratio: 4/3; }
+.gallery-item--4 { grid-column: 1/4;  grid-row: 2; aspect-ratio: 4/3; }
+.gallery-item--5 { grid-column: 4/9;  grid-row: 2; aspect-ratio: 16/9; }
+.gallery-item--6 { grid-column: 9/13; grid-row: 2; aspect-ratio: 4/3; }
+
+/* Footer — 4-column grid on desktop; collapses in responsive.css */
+footer {
+  background: var(--color-dark-2);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.footer-brand .nav-logo { display: inline-block; font-size: 2rem; margin-bottom: var(--space-sm); }
+.footer-brand p { font-size: 0.85rem; max-width: 280px; }
+
+.footer-col h5 {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-sm);
+}
+.footer-col li { margin-bottom: 0.5rem; }
+.footer-col li a {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast);
+}
+.footer-col li a:hover { color: var(--color-white); }
+.footer-col address {
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 2;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-bottom p { font-size: 0.75rem; color: var(--color-text-muted); }
+
+/* Keyframes — used by hero text animations and scroll indicator */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50%       { transform: scaleY(0.6); opacity: 0.4; }
+}

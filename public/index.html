@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ŌKAMI — Restaurant gastronomique d'exception. Une cuisine de précision, une expérience inoubliable. Réservez votre table à Paris." />
+  <title>ŌKAMI — Restaurant Gastronomique</title>
+
+  <!-- Preconnect fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../src/css/style.css" />
+  <link rel="stylesheet" href="../src/css/layout.css" />
+  <link rel="stylesheet" href="../src/css/components.css" />
+  <link rel="stylesheet" href="../src/css/responsive.css" />
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─────────────────────────── -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo" aria-label="ŌKAMI accueil">Ō<span>K</span>AMI</a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#concept">Concept</a></li>
+      <li><a href="#chef">Le Chef</a></li>
+      <li><a href="#gallery">Galerie</a></li>
+      <li><a href="menu.html" data-page>Menu</a></li>
+      <li><a href="reservation.html" class="nav-reserve" data-page>Réserver</a></li>
+    </ul>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true">
+    <a href="#concept">Concept</a>
+    <a href="#chef">Le Chef</a>
+    <a href="#gallery">Galerie</a>
+    <a href="menu.html">Menu</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+
+  <!-- ─── HERO ───────────────────────────── -->
+  <section id="hero" aria-label="Accueil">
+    <div class="hero-bg" role="img" aria-label="Salle du restaurant ŌKAMI"></div>
+
+    <div class="hero-content container">
+      <p class="hero-eyebrow">Paris — Gastronomique</p>
+
+      <h1 class="hero-title">
+        L'excellence<br />
+        <em>sans compromis.</em>
+      </h1>
+
+      <p class="hero-tagline">
+        Une cuisine de précision portée par la passion. Une expérience sensorielle conçue pour durer.
+      </p>
+
+      <div class="hero-actions">
+        <a href="reservation.html" class="btn btn--primary btn--large" data-page>
+          Réserver une table <span class="btn-arrow">→</span>
+        </a>
+        <a href="menu.html" class="btn btn--outline" data-page>
+          Voir le menu
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ─── STATS BAR ──────────────────────── -->
+  <div class="stats-bar" aria-label="Chiffres clés">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-value">★ 2</div>
+          <div class="stat-label">Étoiles Michelin</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-value">18</div>
+          <div class="stat-label">Ans d'excellence</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-value">40</div>
+          <div class="stat-label">Couverts par soir</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Produits de saison</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CONCEPT ────────────────────────── -->
+  <section id="concept" class="section" aria-labelledby="concept-title">
+    <div class="container">
+      <div class="concept-grid">
+
+        <div class="concept-image-wrap reveal">
+          <img
+            class="concept-image"
+            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=80"
+            alt="Intérieur élégant du restaurant ŌKAMI"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="concept-text">
+          <p class="section-eyebrow">Notre vision</p>
+          <h2 id="concept-title" class="reveal">
+            Un lieu pensé<br />
+            pour <em>l'essentiel.</em>
+          </h2>
+
+          <p class="reveal reveal-delay-1">
+            Chez ŌKAMI, chaque détail est une décision. L'architecture sobre, la lumière tamisée, le silence calculé — tout concourt à une seule ambition : que rien ne vienne distraire l'assiette.
+          </p>
+          <p class="reveal reveal-delay-2">
+            Nous croyons que la gastronomie est un acte de générosité totale. Le Chef et son équipe s'effacent pour que l'expérience, elle, demeure.
+          </p>
+
+          <div class="concept-pillars">
+            <div class="pillar reveal reveal-delay-1">
+              <div class="pillar-number">01</div>
+              <h4>Rigueur</h4>
+              <p>Chaque geste maîtrisé, chaque saveur justifiée.</p>
+            </div>
+            <div class="pillar reveal reveal-delay-2">
+              <div class="pillar-number">02</div>
+              <h4>Terroir</h4>
+              <p>Producteurs locaux, saisons respectées, circuits courts.</p>
+            </div>
+            <div class="pillar reveal reveal-delay-3">
+              <div class="pillar-number">03</div>
+              <h4>Silence</h4>
+              <p>Un espace propice à l'écoute des sens.</p>
+            </div>
+            <div class="pillar reveal reveal-delay-4">
+              <div class="pillar-number">04</div>
+              <h4>Mémoire</h4>
+              <p>Des plats qui restent longtemps après la table.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CHEF ────────────────────────────── -->
+  <section id="chef" class="section section--dark" aria-labelledby="chef-title">
+    <div class="container">
+      <div class="chef-grid">
+
+        <div class="chef-image-wrap reveal">
+          <img
+            class="chef-image"
+            src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&q=80"
+            alt="Chef Hiroshi Tanaka en cuisine"
+            loading="lazy"
+          />
+          <div class="chef-badge" aria-hidden="true">
+            <span class="badge-num">18</span>
+            <span class="badge-label">ans de cuisine</span>
+          </div>
+        </div>
+
+        <div class="chef-text">
+          <p class="section-eyebrow reveal">Le Chef</p>
+          <h2 id="chef-title" class="reveal reveal-delay-1">Hiroshi Tanaka</h2>
+
+          <blockquote class="reveal reveal-delay-2">
+            "Je ne cuisine pas pour impressionner. Je cuisine pour que vous vous souveniez."
+          </blockquote>
+
+          <p class="reveal reveal-delay-2">
+            Né à Kyoto, formé à Lyon, Hiroshi Tanaka incarne une synthèse rare entre la précision japonaise et la générosité française. Après ses années aux côtés des plus grands — Bocuse, Ducasse, Pic — il a ouvert ŌKAMI avec une seule conviction : que la perfection naît du dépouillement.
+          </p>
+          <p class="reveal reveal-delay-3">
+            Deux étoiles Michelin obtenues en moins de trois ans. Mais ce qui le définit, c'est l'exigence silencieuse qu'il impose à chaque assiette qui quitte sa cuisine.
+          </p>
+
+          <div class="chef-awards reveal reveal-delay-4">
+            <div class="award-item">
+              <span class="award-val">★ 2</span>
+              <span class="award-label">Étoiles Michelin</span>
+            </div>
+            <div class="award-item">
+              <span class="award-val">94</span>
+              <span class="award-label">Points Gault & Millau</span>
+            </div>
+            <div class="award-item">
+              <span class="award-val">Top 5</span>
+              <span class="award-label">Best Chefs France</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ─────────────────────────── -->
+  <section id="gallery" class="section" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-header centered">
+        <p class="section-eyebrow reveal">Galerie</p>
+        <h2 id="gallery-title" class="reveal reveal-delay-1">L'atmosphère <em>ŌKAMI</em></h2>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="gallery-grid" role="list" aria-label="Photos du restaurant">
+
+        <div class="gallery-item gallery-item--1 reveal" role="listitem">
+          <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&q=75"
+               alt="Plat signature — carpaccio de Saint-Jacques" loading="lazy" onerror="this.src='../assets/images/fallback.jpg'" />
+        </div>
+        <div class="gallery-item gallery-item--2 reveal reveal-delay-1" role="listitem">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=75"
+               alt="Ambiance salle principale" loading="lazy" onerror="this.src='../assets/images/fallback.jpg'" />
+        </div>
+        <div class="gallery-item gallery-item--3 reveal reveal-delay-2" role="listitem">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=75"
+               alt="Dressage d'assiette en cuisine" loading="lazy" onerror="this.src='../assets/images/fallback.jpg'" />
+        </div>
+        <div class="gallery-item gallery-item--4 reveal reveal-delay-1" role="listitem">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=75"
+               alt="Cave à vins" loading="lazy" onerror="this.src='../assets/images/fallback.jpg'" />
+        </div>
+        <div class="gallery-item gallery-item--5 reveal reveal-delay-2" role="listitem">
+          <img src="https://images.unsplash.com/photo-1550966871-3ed3cbe18efb?w=1000&q=75"
+               alt="Terrasse panoramique" loading="lazy" onerror="this.src='../assets/images/fallback.jpg'" />
+        </div>
+        <div class="gallery-item gallery-item--6 reveal reveal-delay-3" role="listitem">
+          <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&q=75"
+               alt="Dessert soufflé Grand Marnier" loading="lazy" onerror="this.src='../assets/images/fallback.jpg'" />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA RESERVATION ─────────────────── -->
+  <section class="section section--darker" aria-label="Réservation">
+    <div class="container--narrow" style="text-align:center;">
+      <p class="section-eyebrow reveal" style="justify-content:center;">
+        Votre soirée vous attend
+      </p>
+      <h2 class="reveal reveal-delay-1">
+        Réservez votre<br /><em>table dès maintenant.</em>
+      </h2>
+      <p class="reveal reveal-delay-2" style="margin: var(--space-sm) auto var(--space-md); max-width:480px;">
+        Le restaurant est ouvert du mardi au samedi, de 19h à 22h30. Nous vous recommandons de réserver plusieurs semaines à l'avance.
+      </p>
+      <div class="reveal reveal-delay-3">
+        <a href="reservation.html" class="btn btn--primary btn--large" data-page>
+          Réserver une table <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ──────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+          <p>L'excellence culinaire, sans compromis.<br />Deux étoiles Michelin. Paris, France.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#concept">Concept</a></li>
+            <li><a href="#chef">Le Chef</a></li>
+            <li><a href="#gallery">Galerie</a></li>
+            <li><a href="menu.html" data-page>Menu</a></li>
+            <li><a href="reservation.html" data-page>Réservation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Horaires</h5>
+          <address>
+            Mardi – Vendredi<br />
+            19h00 – 22h30<br /><br />
+            Samedi<br />
+            12h00 – 14h30<br />
+            19h00 – 23h00<br /><br />
+            Dimanche & Lundi<br />
+            Fermé
+          </address>
+        </div>
+
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <address>
+            12 Rue de la Paix<br />
+            75002 Paris<br /><br />
+            <a href="tel:+33142601234">+33 1 42 60 12 34</a><br />
+            <a href="mailto:contact@okami-paris.fr">contact@okami-paris.fr</a>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 ŌKAMI — Tous droits réservés.</p>
+        <p>Conçu avec rigueur &amp; ambition.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- JS -->
+  <script type="module" src="../src/js/main.js"></script>
+</body>
+</html>

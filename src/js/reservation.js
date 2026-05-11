@@ -1,0 +1,181 @@
+/**
+ * reservation.js — Form validation, async submit simulation, user feedback.
+ * Imported as type="module" in reservation.html.
+ */
+
+import { CONFIG } from './config.js';
+import { Toast }   from './main.js';
+
+const form        = document.getElementById('reservationForm');
+const submitBtn   = document.getElementById('submitBtn');
+const formMessage = document.getElementById('formMessage');
+
+/* validators — each key matches a form field id, returns true if value is valid */
+const validators = {
+  firstName: v => v.trim().length >= CONFIG.MIN_NAME_LENGTH,
+  lastName:  v => v.trim().length >= CONFIG.MIN_NAME_LENGTH,
+  email:     v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+  phone:     v => /^[\d\s+\-.]{7,}$/.test(v.trim()),
+  date:      v => {
+    if (!v) return false;
+    const selected = new Date(v);
+    const today    = new Date();
+    today.setHours(0, 0, 0, 0);
+    return selected >= today;
+  },
+  time:    v => v !== '',
+  guests:  v => {
+    const n = parseInt(v);
+    return n >= 1 && n <= CONFIG.MAX_GUESTS;
+  },
+  consent: () => document.getElementById('consent')?.checked === true,
+};
+
+const errorMessages = {
+  firstName: 'Prénom requis (min. 2 caractères).',
+  lastName:  'Nom requis (min. 2 caractères).',
+  email:     'Adresse email invalide.',
+  phone:     'Numéro de téléphone invalide.',
+  date:      'Date invalide — choisissez aujourd\'hui ou une date future.',
+  time:      'Veuillez sélectionner un créneau.',
+  guests:    `Nombre de couverts invalide (1–${CONFIG.MAX_GUESTS}).`,
+  consent:   'Vous devez accepter les conditions.',
+};
+
+/* setMinDate — prevents selecting a past date in the date input */
+function setMinDate() {
+  const dateInput = document.getElementById('date');
+  if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+}
+
+/* showFieldError — attaches an inline error message below the field */
+function showFieldError(fieldId, message) {
+  const field = document.getElementById(fieldId);
+  if (!field) return;
+  field.classList.add('invalid');
+
+  if (!document.getElementById(`err-${fieldId}`)) {
+    const err = document.createElement('small');
+    err.id = `err-${fieldId}`;
+    err.style.cssText = 'display:block;color:#e07070;font-size:0.72rem;margin-top:4px;';
+    err.textContent   = message;
+    field.parentNode.appendChild(err);
+  }
+}
+
+/* clearFieldError — removes the inline error and invalid state from a field */
+function clearFieldError(fieldId) {
+  document.getElementById(fieldId)?.classList.remove('invalid');
+  document.getElementById(`err-${fieldId}`)?.remove();
+}
+
+/* attachLiveValidation — clears errors in real time as the user corrects fields */
+function attachLiveValidation() {
+  Object.keys(validators).forEach(fieldId => {
+    const field = document.getElementById(fieldId);
+    if (!field) return;
+    const event = field.type === 'checkbox' ? 'change' : 'blur';
+    field.addEventListener(event, () => {
+      if (validators[fieldId](field.value)) clearFieldError(fieldId);
+    });
+  });
+}
+
+/* validateForm — runs all validators, shows errors, returns overall validity */
+function validateForm() {
+  let valid = true;
+  Object.keys(validators).forEach(fieldId => {
+    const field = document.getElementById(fieldId);
+    const value = field?.value ?? '';
+    if (!validators[fieldId](value)) {
+      showFieldError(fieldId, errorMessages[fieldId]);
+      valid = false;
+    } else {
+      clearFieldError(fieldId);
+    }
+  });
+  return valid;
+}
+
+/* collectFormData — returns a plain object with all field values */
+function collectFormData() {
+  return {
+    firstName: document.getElementById('firstName')?.value.trim(),
+    lastName:  document.getElementById('lastName')?.value.trim(),
+    email:     document.getElementById('email')?.value.trim(),
+    phone:     document.getElementById('phone')?.value.trim(),
+    date:      document.getElementById('date')?.value,
+    time:      document.getElementById('time')?.value,
+    guests:    document.getElementById('guests')?.value,
+    message:   document.getElementById('message')?.value.trim(),
+  };
+}
+
+/* simulateSubmit — mimics an async API call with a realistic delay */
+function simulateSubmit(data) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      Math.random() > 0.05 ? resolve(data) : reject(new Error('Server error'));
+    }, CONFIG.SUBMIT_SIMULATION);
+  });
+}
+
+/* setLoading — disables the button and updates its label during submission */
+function setLoading(isLoading) {
+  if (!submitBtn) return;
+  submitBtn.disabled    = isLoading;
+  submitBtn.textContent = isLoading ? 'Envoi en cours…' : 'Confirmer la réservation';
+}
+
+/* showFormMessage — displays a success or error banner below the form */
+function showFormMessage(type, text) {
+  if (!formMessage) return;
+  formMessage.textContent = text;
+  formMessage.className   = `form-message ${type}`;
+}
+
+/* formatDateFR — formats an ISO date string to French long format */
+function formatDateFR(dateStr) {
+  if (!dateStr) return '';
+  return new Date(`${dateStr}T00:00:00`).toLocaleDateString('fr-FR', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+  });
+}
+
+/* handleSubmit — orchestrates validation, async submit, and user feedback */
+async function handleSubmit(e) {
+  e.preventDefault();
+  if (formMessage) formMessage.className = 'form-message';
+
+  if (!validateForm()) {
+    const firstInvalid = form.querySelector('.invalid');
+    firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    firstInvalid?.focus();
+    return;
+  }
+
+  const data = collectFormData();
+  setLoading(true);
+
+  try {
+    await simulateSubmit(data);
+    setLoading(false);
+    form.reset();
+    showFormMessage(
+      'success',
+      `✓ Merci ${data.firstName} ! Réservation confirmée pour le ${formatDateFR(data.date)} à ${data.time}.`
+    );
+    Toast.show('Réservation confirmée — à très bientôt !');
+    setTimeout(() => formMessage?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+
+  } catch {
+    setLoading(false);
+    showFormMessage('error', 'Une erreur est survenue. Veuillez réessayer ou nous appeler directement.');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setMinDate();
+  attachLiveValidation();
+  form?.addEventListener('submit', handleSubmit);
+});

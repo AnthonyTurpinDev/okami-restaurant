@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Menu ŌKAMI — Entrées, plats, desserts et carte des vins. Gastronomie française d'exception à Paris." />
+  <title>Menu — ŌKAMI Restaurant Gastronomique</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="stylesheet" href="../src/css/style.css" />
+  <link rel="stylesheet" href="../src/css/layout.css" />
+  <link rel="stylesheet" href="../src/css/components.css" />
+  <link rel="stylesheet" href="../src/css/responsive.css" />
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─────────────────────────── -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html#concept">Concept</a></li>
+      <li><a href="index.html#chef">Le Chef</a></li>
+      <li><a href="index.html#gallery">Galerie</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="reservation.html" class="nav-reserve" data-page>Réserver</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true">
+    <a href="index.html">Accueil</a>
+    <a href="index.html#concept">Concept</a>
+    <a href="index.html#chef">Le Chef</a>
+    <a href="menu.html">Menu</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+
+  <!-- ─── PAGE HEADER ─────────────────────── -->
+  <header class="page-header" role="banner">
+    <div class="container--narrow">
+      <p class="section-eyebrow">Cuisine de saison</p>
+      <h1 class="reveal">Notre <em>Menu</em></h1>
+      <div class="separator"><span>✦</span></div>
+      <p class="reveal reveal-delay-1">
+        Carte renouvelée selon les saisons et l'inspiration du Chef.<br />
+        Tous nos produits sont issus de producteurs partenaires sélectionnés.
+      </p>
+    </div>
+  </header>
+
+  <!-- ─── MENU SECTION ──────────────────── -->
+  <main id="menu-main" class="section" role="main" aria-label="Carte du restaurant">
+    <div class="container">
+
+      <!-- Season note -->
+      <div style="
+        background: rgba(201,168,76,0.06);
+        border: 1px solid rgba(201,168,76,0.2);
+        border-left: 3px solid var(--color-gold);
+        padding: 1rem 1.5rem;
+        margin-bottom: var(--space-md);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      ">
+        <span style="color:var(--color-gold); font-size:1.2rem;" aria-hidden="true">✦</span>
+        <p style="margin:0; font-size:0.82rem; color:var(--color-text-sub);">
+          <strong style="color:var(--color-gold); font-weight:400;">Menu Dégustation Printemps 2025</strong>
+          — 7 services, accords mets &amp; vins disponibles sur demande. Tarifs nets, service compris.
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div id="menuTabs" class="menu-tabs" role="tablist" aria-label="Catégories du menu"></div>
+
+      <!-- Panels -->
+      <div id="menuContainer" aria-live="polite"></div>
+
+      <!-- Bottom CTA -->
+      <div style="text-align:center; margin-top: var(--space-lg);" class="reveal">
+        <p style="color:var(--color-text-muted); margin-bottom:var(--space-sm); font-size:0.85rem;">
+          Allergènes et régimes spéciaux : notre équipe est à votre disposition.
+        </p>
+        <a href="reservation.html" class="btn btn--primary" data-page>
+          Réserver une table <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ─── FOOTER ──────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+          <p>L'excellence culinaire, sans compromis.<br />Deux étoiles Michelin. Paris, France.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="index.html#concept">Concept</a></li>
+            <li><a href="index.html#chef">Le Chef</a></li>
+            <li><a href="index.html#gallery">Galerie</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reservation.html" data-page>Réservation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Horaires</h5>
+          <address>
+            Mar – Ven : 19h – 22h30<br /><br />
+            Samedi : 12h – 14h30<br />
+            &amp; 19h – 23h00<br /><br />
+            Dim &amp; Lun : Fermé
+          </address>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <address>
+            12 Rue de la Paix, 75002 Paris<br /><br />
+            <a href="tel:+33142601234">+33 1 42 60 12 34</a><br />
+            <a href="mailto:contact@okami-paris.fr">contact@okami-paris.fr</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 ŌKAMI — Tous droits réservés.</p>
+        <p>Conçu avec rigueur &amp; ambition.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="../src/js/main.js"></script>
+  <script type="module" src="../src/js/menu.js"></script>
+</body>
+</html>
