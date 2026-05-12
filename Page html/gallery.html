@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Galerie photo ŌKAMI — Plats signature, ambiance de la salle, cuisine en action. L'expérience en images." />
+  <title>Galerie — ŌKAMI Restaurant Gastronomique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+    <ul class="nav-links" role="list">
+      <li><a href="about.html">Notre histoire</a></li>
+      <li><a href="chef.html">Le Chef</a></li>
+      <li><a href="menu.html" data-page>Menu</a></li>
+      <li><a href="gallery.html" class="active">Galerie</a></li>
+      <li><a href="events.html" data-page>Événements</a></li>
+      <li><a href="contact.html" data-page>Contact</a></li>
+      <li><a href="reservation.html" class="nav-reserve" data-page>Réserver</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true">
+    <a href="index.html">Accueil</a>
+    <a href="about.html">Notre histoire</a>
+    <a href="chef.html">Le Chef</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="events.html">Événements</a>
+    <a href="contact.html">Contact</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+
+  <header class="page-header" role="banner">
+    <div class="container--narrow">
+      <p class="section-eyebrow">L'expérience en images</p>
+      <h1 class="reveal">Galerie <em>ŌKAMI.</em></h1>
+      <div class="separator"><span>✦</span></div>
+      <p class="reveal reveal-delay-1">
+        La cuisine se mange d'abord des yeux.<br />
+        Voici ce que vous trouverez à votre table.
+      </p>
+    </div>
+  </header>
+
+  <main role="main">
+
+    <!-- Galerie : La salle -->
+    <section id="gallery-salle" class="section" aria-labelledby="salle-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow reveal">01</p>
+          <h2 id="salle-title" class="reveal reveal-delay-1">La <em>salle.</em></h2>
+        </div>
+
+        <div class="gallery-masonry" role="list" aria-label="Photos de la salle du restaurant">
+
+          <figure class="gallery-masonry-item reveal" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80"
+              alt="Vue d'ensemble de la salle principale — tables rondes, lumières tamisées"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Salle principale — 40 couverts</figcaption>
+          </figure>
+
+          <figure class="gallery-masonry-item reveal reveal-delay-1" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1550966871-3ed3cbe18efb?w=800&q=80"
+              alt="Terrasse panoramique en soirée"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Terrasse panoramique</figcaption>
+          </figure>
+
+          <figure class="gallery-masonry-item reveal reveal-delay-2" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+              alt="Détail d'une table dressée — verrerie en cristal, nappe blanche"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Mise en place — cristal Riedel</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie : Les plats -->
+    <section id="gallery-plats" class="section section--dark" aria-labelledby="plats-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow reveal">02</p>
+          <h2 id="plats-title" class="reveal reveal-delay-1">Les <em>plats.</em></h2>
+        </div>
+
+        <div class="gallery-masonry" role="list" aria-label="Photos des plats signature">
+
+          <figure class="gallery-masonry-item reveal" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=700&q=80"
+              alt="Carpaccio de Saint-Jacques — dressage signature"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Carpaccio de Saint-Jacques</figcaption>
+          </figure>
+
+          <figure class="gallery-masonry-item reveal reveal-delay-1" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80"
+              alt="Filet de bœuf Wagyu — jus corsé, légumes racines"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Filet de Wagyu A5</figcaption>
+          </figure>
+
+          <figure class="gallery-masonry-item reveal reveal-delay-2" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=700&q=80"
+              alt="Soufflé au Grand Marnier — dessert signature"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Soufflé Grand Marnier</figcaption>
+          </figure>
+
+          <figure class="gallery-masonry-item reveal reveal-delay-1" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=700&q=80"
+              alt="Homard bleu breton — bisque légère, gnocchis"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Homard Bleu Breton</figcaption>
+          </figure>
+
+          <figure class="gallery-masonry-item reveal reveal-delay-2" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=700&q=80"
+              alt="Risotto aux truffes noires — parmesan Reggiano"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Risotto Truffe Noire</figcaption>
+          </figure>
+
+          <figure class="gallery-masonry-item reveal reveal-delay-3" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=700&q=80"
+              alt="Mille-feuille contemporain — framboises, vanille de Tahiti"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Mille-Feuille Contemporain</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie : La cuisine -->
+    <section id="gallery-cuisine" class="section" aria-labelledby="cuisine-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow reveal">03</p>
+          <h2 id="cuisine-title" class="reveal reveal-delay-1">La <em>cuisine.</em></h2>
+        </div>
+
+        <div class="gallery-masonry" role="list" aria-label="Photos des coulisses de la cuisine">
+
+          <figure class="gallery-masonry-item reveal" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&q=80"
+              alt="Chef Tanaka en plein dressage — concentration totale"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Chef Tanaka — dressage</figcaption>
+          </figure>
+
+          <figure class="gallery-masonry-item reveal reveal-delay-1" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=700&q=80"
+              alt="Brigade en action pendant le service du soir"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">La brigade — service du soir</figcaption>
+          </figure>
+
+          <figure class="gallery-masonry-item reveal reveal-delay-2" role="listitem">
+            <img
+              src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80"
+              alt="Préparation des desserts — poste pâtisserie"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <figcaption class="gallery-caption">Poste pâtisserie</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--darker" aria-label="Appel à action">
+      <div class="container--narrow" style="text-align:center;">
+        <h2 class="reveal">Venez vivre <em>l'expérience.</em></h2>
+        <p class="reveal reveal-delay-1" style="margin: var(--space-sm) auto var(--space-md); max-width:400px;">
+          Les photos ne disent qu'une partie. Le reste se vit à table.
+        </p>
+        <a href="reservation.html" class="btn btn--primary btn--large reveal reveal-delay-2" data-page>
+          Réserver une table <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+          <p>L'excellence culinaire, sans compromis.<br />Deux étoiles Michelin. Paris, France.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="about.html">Notre histoire</a></li>
+            <li><a href="chef.html">Le Chef</a></li>
+            <li><a href="menu.html" data-page>Menu</a></li>
+            <li><a href="gallery.html">Galerie</a></li>
+            <li><a href="events.html" data-page>Événements</a></li>
+            <li><a href="contact.html" data-page>Contact</a></li>
+            <li><a href="reservation.html" data-page>Réservation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Horaires</h5>
+          <address>Mar – Ven : 19h – 22h30<br /><br />Samedi : 12h – 14h30 &amp; 19h – 23h00<br /><br />Dim &amp; Lun : Fermé</address>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <address>
+            12 Rue de la Paix, 75002 Paris<br /><br />
+            <a href="tel:+33142601234">+33 1 42 60 12 34</a><br />
+            <a href="mailto:contact@okami-paris.fr">contact@okami-paris.fr</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 ŌKAMI — Tous droits réservés.</p>
+        <p>Conçu avec rigueur &amp; ambition.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

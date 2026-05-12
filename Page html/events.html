@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ŌKAMI — Événements privés, mariages, séminaires, dîners d'affaires. Privatisation de la salle sur demande." />
+  <title>Événements & Privatisation — ŌKAMI Restaurant Gastronomique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+    <ul class="nav-links" role="list">
+      <li><a href="about.html">Notre histoire</a></li>
+      <li><a href="chef.html">Le Chef</a></li>
+      <li><a href="menu.html" data-page>Menu</a></li>
+      <li><a href="gallery.html" data-page>Galerie</a></li>
+      <li><a href="events.html" class="active">Événements</a></li>
+      <li><a href="contact.html" data-page>Contact</a></li>
+      <li><a href="reservation.html" class="nav-reserve" data-page>Réserver</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true">
+    <a href="index.html">Accueil</a>
+    <a href="about.html">Notre histoire</a>
+    <a href="chef.html">Le Chef</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="events.html">Événements</a>
+    <a href="contact.html">Contact</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+
+  <header class="page-header" role="banner">
+    <div class="container--narrow">
+      <p class="section-eyebrow">Moments d'exception</p>
+      <h1 class="reveal">Événements <em>&amp; privatisation.</em></h1>
+      <div class="separator"><span>✦</span></div>
+      <p class="reveal reveal-delay-1">
+        ŌKAMI met son savoir-faire et son cadre au service de vos moments les plus importants.<br />
+        Chaque événement est pensé sur mesure, avec la même exigence que notre service quotidien.
+      </p>
+    </div>
+  </header>
+
+  <main role="main">
+
+    <!-- Intro privatisation -->
+    <section id="privatisation" class="section" aria-labelledby="priv-title">
+      <div class="container">
+        <div class="concept-grid">
+          <div class="concept-image-wrap reveal">
+            <img
+              class="concept-image"
+              src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=900&q=80"
+              alt="Salle ŌKAMI privatisée pour un dîner privé — décoration florale, bougies"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+          </div>
+          <div class="concept-text">
+            <p class="section-eyebrow reveal">Privatisation</p>
+            <h2 id="priv-title" class="reveal reveal-delay-1">
+              Votre soirée,<br />votre <em>ŌKAMI.</em>
+            </h2>
+            <p class="reveal reveal-delay-2">
+              La salle entière peut être privatisée pour des groupes de 20 à 40 personnes. Vous bénéficiez de l'intégralité du restaurant, de la brigade, et d'un menu élaboré spécifiquement pour votre événement.
+            </p>
+            <p class="reveal reveal-delay-3">
+              Chaque privatisation est unique. Nous ne proposons pas de formule standard — nous construisons avec vous, en partant de votre occasion, de vos invités, de vos ambitions.
+            </p>
+            <div style="display:flex; gap:var(--space-md); margin-top:var(--space-md); flex-wrap:wrap;" class="reveal reveal-delay-4">
+              <div>
+                <div style="font-family:var(--font-display);font-size:2rem;color:var(--color-gold);line-height:1;">20–40</div>
+                <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-text-muted);">Personnes</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:2rem;color:var(--color-gold);line-height:1;">Sur mesure</div>
+                <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-text-muted);">Chaque menu</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:2rem;color:var(--color-gold);line-height:1;">7j/7</div>
+                <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-text-muted);">Disponibilité</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Types d'événements -->
+    <section id="event-types" class="section section--dark" aria-labelledby="events-title">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-eyebrow reveal">Ce que nous organisons</p>
+          <h2 id="events-title" class="reveal reveal-delay-1">
+            Chaque occasion<br />mérite sa <em>mise en scène.</em>
+          </h2>
+        </div>
+
+        <div class="events-grid">
+
+          <article class="event-card reveal">
+            <img
+              class="event-card-img"
+              src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=75"
+              alt="Mariage gastronomique — table florale, champagne"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="event-card-body">
+              <span class="event-card-tag">Mariage</span>
+              <h3 class="event-card-title">Dîner de mariage</h3>
+              <p class="event-card-desc">Une cuisine d'exception pour célébrer l'essentiel. Menu gastronomique personnalisé, accord mets et vins, fleurs, musique — chaque détail est orchestré selon vos souhaits.</p>
+              <a href="contact.html" class="btn btn--ghost" data-page>Nous contacter <span class="btn-arrow">→</span></a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-1">
+            <img
+              class="event-card-img"
+              src="https://images.unsplash.com/photo-1551818255-e6e10579366c?w=800&q=75"
+              alt="Dîner d'affaires — table longue, ambiance feutrée"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="event-card-body">
+              <span class="event-card-tag">Affaires</span>
+              <h3 class="event-card-title">Dîner d'affaires</h3>
+              <p class="event-card-desc">Un cadre qui inspire confiance. ŌKAMI accueille vos clients, partenaires ou collaborateurs dans un environnement qui reflète votre niveau d'exigence.</p>
+              <a href="contact.html" class="btn btn--ghost" data-page>Nous contacter <span class="btn-arrow">→</span></a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-1">
+            <img
+              class="event-card-img"
+              src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=800&q=75"
+              alt="Séminaire haut de gamme — présentation, équipe en salle"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="event-card-body">
+              <span class="event-card-tag">Séminaire</span>
+              <h3 class="event-card-title">Séminaire & team building</h3>
+              <p class="event-card-desc">Journée ou demi-journée de travail suivie d'un repas gastronomique. Possibilité d'atelier en cuisine avec le Chef pour une expérience d'équipe mémorable.</p>
+              <a href="contact.html" class="btn btn--ghost" data-page>Nous contacter <span class="btn-arrow">→</span></a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-2">
+            <img
+              class="event-card-img"
+              src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=75"
+              alt="Fête privée — anniversaire, décoration personnalisée"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="event-card-body">
+              <span class="event-card-tag">Célébration</span>
+              <h3 class="event-card-title">Fête privée & anniversaire</h3>
+              <p class="event-card-desc">Anniversaire, promotion, réunion de famille — toute célébration mérite d'être vécue à la hauteur de son importance. Nous en faisons un souvenir permanent.</p>
+              <a href="contact.html" class="btn btn--ghost" data-page>Nous contacter <span class="btn-arrow">→</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Table du Chef — expérience unique -->
+    <section id="chef-table" class="section" aria-labelledby="chef-table-title">
+      <div class="container">
+        <div class="concept-grid">
+          <div class="concept-text">
+            <p class="section-eyebrow reveal">Expérience unique</p>
+            <h2 id="chef-table-title" class="reveal reveal-delay-1">
+              La table<br />du <em>Chef.</em>
+            </h2>
+            <p class="reveal reveal-delay-2">
+              Six couverts, face aux cuisines ouvertes. Hiroshi Tanaka conçoit un menu exclusif en 12 services, jamais le même, pensé pour vous la veille. Aucune carte — seulement la confiance.
+            </p>
+            <p class="reveal reveal-delay-3">
+              La table du Chef est disponible sur liste d'attente uniquement. Chaque réservation est confirmée personnellement par l'équipe. Comptez 3 à 6 mois d'attente selon la période.
+            </p>
+            <div style="margin-top:var(--space-md);" class="reveal reveal-delay-4">
+              <div style="
+                background: rgba(201,168,76,0.06);
+                border: 1px solid rgba(201,168,76,0.2);
+                border-left: 3px solid var(--color-gold);
+                padding: var(--space-sm) var(--space-md);
+                margin-bottom: var(--space-md);
+              ">
+                <p style="font-size:0.82rem; color:var(--color-text-sub); margin:0;">
+                  <strong style="color:var(--color-gold); font-weight:400;">Menu Omakase</strong> — 12 services, accords inclus.<br />
+                  À partir de <strong style="color:var(--color-white); font-weight:300;">380€ par personne.</strong>
+                </p>
+              </div>
+              <a href="contact.html" class="btn btn--primary" data-page>
+                Rejoindre la liste d'attente <span class="btn-arrow">→</span>
+              </a>
+            </div>
+          </div>
+          <div class="concept-image-wrap reveal">
+            <img
+              class="concept-image"
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80"
+              alt="Table du Chef — vue sur la cuisine ouverte, ambiance intime"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process de demande -->
+    <section class="section section--darker" aria-label="Comment ça marche">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-eyebrow reveal">Comment ça marche</p>
+          <h2 class="reveal reveal-delay-1">Simple, <em>efficace.</em></h2>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--color-border); margin-top:var(--space-md);">
+          <div class="reveal" style="background:var(--color-dark);padding:var(--space-md);text-align:center;">
+            <div style="font-family:var(--font-display);font-size:3rem;color:rgba(201,168,76,0.15);line-height:1;margin-bottom:0.5rem;">01</div>
+            <h4 style="font-family:var(--font-display);font-weight:300;font-size:1.1rem;color:var(--color-white);margin-bottom:0.5rem;">Vous nous contactez</h4>
+            <p style="font-size:0.8rem;">Email ou téléphone. Décrivez votre événement, la date souhaitée, le nombre de personnes.</p>
+          </div>
+          <div class="reveal reveal-delay-1" style="background:var(--color-dark);padding:var(--space-md);text-align:center;">
+            <div style="font-family:var(--font-display);font-size:3rem;color:rgba(201,168,76,0.15);line-height:1;margin-bottom:0.5rem;">02</div>
+            <h4 style="font-family:var(--font-display);font-weight:300;font-size:1.1rem;color:var(--color-white);margin-bottom:0.5rem;">Nous échangeons</h4>
+            <p style="font-size:0.8rem;">Notre équipe revient vers vous sous 48h avec une proposition préliminaire et des questions.</p>
+          </div>
+          <div class="reveal reveal-delay-2" style="background:var(--color-dark);padding:var(--space-md);text-align:center;">
+            <div style="font-family:var(--font-display);font-size:3rem;color:rgba(201,168,76,0.15);line-height:1;margin-bottom:0.5rem;">03</div>
+            <h4 style="font-family:var(--font-display);font-weight:300;font-size:1.1rem;color:var(--color-white);margin-bottom:0.5rem;">On construit ensemble</h4>
+            <p style="font-size:0.8rem;">Menu, décoration, musique, timing — chaque paramètre est défini avec vous, itération par itération.</p>
+          </div>
+          <div class="reveal reveal-delay-3" style="background:var(--color-dark);padding:var(--space-md);text-align:center;">
+            <div style="font-family:var(--font-display);font-size:3rem;color:rgba(201,168,76,0.15);line-height:1;margin-bottom:0.5rem;">04</div>
+            <h4 style="font-family:var(--font-display);font-weight:300;font-size:1.1rem;color:var(--color-white);margin-bottom:0.5rem;">Le soir venu</h4>
+            <p style="font-size:0.8rem;">Vous arrivez. Nous nous occupons de tout le reste. C'est exactement comme ça devrait être.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA contact -->
+    <section class="section section--dark" aria-label="Appel à action">
+      <div class="container--narrow" style="text-align:center;">
+        <h2 class="reveal">Un projet <em>en tête ?</em></h2>
+        <p class="reveal reveal-delay-1" style="margin: var(--space-sm) auto var(--space-md); max-width:440px;">
+          Parlons-en. Aucune demande n'est trop ambitieuse — c'est exactement ce type de défi que nous apprécions.
+        </p>
+        <a href="contact.html" class="btn btn--primary btn--large reveal reveal-delay-2" data-page>
+          Soumettre une demande <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+          <p>L'excellence culinaire, sans compromis.<br />Deux étoiles Michelin. Paris, France.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="about.html">Notre histoire</a></li>
+            <li><a href="chef.html">Le Chef</a></li>
+            <li><a href="menu.html" data-page>Menu</a></li>
+            <li><a href="gallery.html" data-page>Galerie</a></li>
+            <li><a href="events.html">Événements</a></li>
+            <li><a href="contact.html" data-page>Contact</a></li>
+            <li><a href="reservation.html" data-page>Réservation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Horaires</h5>
+          <address>Mar – Ven : 19h – 22h30<br /><br />Samedi : 12h – 14h30 &amp; 19h – 23h00<br /><br />Dim &amp; Lun : Fermé</address>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <address>
+            12 Rue de la Paix, 75002 Paris<br /><br />
+            <a href="tel:+33142601234">+33 1 42 60 12 34</a><br />
+            <a href="mailto:contact@okami-paris.fr">contact@okami-paris.fr</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 ŌKAMI — Tous droits réservés.</p>
+        <p>Conçu avec rigueur &amp; ambition.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hiroshi Tanaka — Chef étoilé ŌKAMI, et la brigade qui l'entoure. Présentation de l'équipe de cuisine." />
+  <title>Le Chef & l'Équipe — ŌKAMI Restaurant Gastronomique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+    <ul class="nav-links" role="list">
+      <li><a href="about.html">Notre histoire</a></li>
+      <li><a href="chef.html" class="active">Le Chef</a></li>
+      <li><a href="menu.html" data-page>Menu</a></li>
+      <li><a href="gallery.html" data-page>Galerie</a></li>
+      <li><a href="events.html" data-page>Événements</a></li>
+      <li><a href="contact.html" data-page>Contact</a></li>
+      <li><a href="reservation.html" class="nav-reserve" data-page>Réserver</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true">
+    <a href="index.html">Accueil</a>
+    <a href="about.html">Notre histoire</a>
+    <a href="chef.html">Le Chef</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="events.html">Événements</a>
+    <a href="contact.html">Contact</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+
+  <header class="page-header" role="banner">
+    <div class="container--narrow">
+      <p class="section-eyebrow">Derrière l'assiette</p>
+      <h1 class="reveal">Le Chef <em>&amp; l'équipe.</em></h1>
+      <div class="separator"><span>✦</span></div>
+      <p class="reveal reveal-delay-1">
+        Une cuisine d'exception ne se construit pas seul.<br />
+        Elle se construit ensemble, chaque jour, dans l'exigence et le respect.
+      </p>
+    </div>
+  </header>
+
+  <main role="main">
+
+    <!-- Portrait chef — section principale -->
+    <section id="chef-portrait" class="section" aria-labelledby="chef-title">
+      <div class="container">
+        <div class="chef-grid">
+
+          <div class="chef-image-wrap reveal">
+            <img
+              class="chef-image"
+              src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&q=80"
+              alt="Chef Hiroshi Tanaka en cuisine — tenue blanche, regard concentré"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="chef-badge" aria-hidden="true">
+              <span class="badge-num">★2</span>
+              <span class="badge-label">Michelin</span>
+            </div>
+          </div>
+
+          <div class="chef-text">
+            <p class="section-eyebrow reveal">Chef Exécutif</p>
+            <h2 id="chef-title" class="reveal reveal-delay-1">Hiroshi Tanaka</h2>
+
+            <blockquote class="reveal reveal-delay-2">
+              "Je ne cuisine pas pour impressionner. Je cuisine pour que vous vous souveniez."
+            </blockquote>
+
+            <p class="reveal reveal-delay-2">
+              Né à Kyoto en 1975, Hiroshi Tanaka grandit dans la cuisine de sa mère — une kaiseiki rigoureuse, silencieuse, presque rituelle. À 18 ans, il choisit Lyon. Pas Tokyo, pas New York — Lyon. Parce que la France est la seule cuisine au monde qui prend la sienne au sérieux.
+            </p>
+            <p class="reveal reveal-delay-3">
+              Dix années de formation au plus près des grands : Bocuse, Ducasse, Régis Marcon. Puis le retour à Paris, et ŌKAMI. Un nom japonais — le loup — qui dit à la fois la solitude du créateur et sa force tranquille.
+            </p>
+            <p class="reveal reveal-delay-3">
+              Deux étoiles Michelin obtenues en sept ans. Mais ce qui le définit, ce n'est pas la distinction — c'est la régularité. La même exigence au premier service comme au dernier. Ce niveau-là, il ne s'improvise pas.
+            </p>
+
+            <div class="chef-awards reveal reveal-delay-4">
+              <div class="award-item">
+                <span class="award-val">★ 2</span>
+                <span class="award-label">Étoiles Michelin</span>
+              </div>
+              <div class="award-item">
+                <span class="award-val">94</span>
+                <span class="award-label">Gault &amp; Millau</span>
+              </div>
+              <div class="award-item">
+                <span class="award-val">Top 5</span>
+                <span class="award-label">Best Chefs France</span>
+              </div>
+              <div class="award-item">
+                <span class="award-val">18</span>
+                <span class="award-label">Ans en cuisine</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision culinaire -->
+    <section id="vision" class="section section--dark" aria-labelledby="vision-title">
+      <div class="container--narrow" style="text-align:center;">
+        <p class="section-eyebrow reveal" style="justify-content:center;">Vision</p>
+        <h2 id="vision-title" class="reveal reveal-delay-1">
+          Une cuisine entre<br /><em>deux cultures.</em>
+        </h2>
+        <p class="reveal reveal-delay-2" style="margin: var(--space-sm) auto var(--space-lg); max-width:600px;">
+          La cuisine d'Hiroshi Tanaka n'appartient ni à la France ni au Japon. Elle naît de leur tension — la précision millimétrique de l'un, la générosité fondamentale de l'autre.
+        </p>
+      </div>
+
+      <div class="container">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--color-border);">
+          <div class="reveal" style="background:var(--color-dark-2); padding:var(--space-md);">
+            <p class="section-eyebrow" style="margin-bottom:var(--space-sm);">Héritage japonais</p>
+            <p>Le respect absolu du produit. L'économie du geste. La recherche de l'umami — cette profondeur de goût qui ne se décrit pas mais se reconnaît immédiatement. La patience comme technique.</p>
+          </div>
+          <div class="reveal reveal-delay-1" style="background:var(--color-dark-2); padding:var(--space-md);">
+            <p class="section-eyebrow" style="margin-bottom:var(--space-sm);">Héritage français</p>
+            <p>Les fonds, les sauces, la maîtrise du feu. L'idée que la cuisine peut être un art total, une conversation entre le cuisinier et son convive. La générosité dans l'assiette.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- La brigade -->
+    <section id="team" class="section" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-eyebrow reveal">La brigade</p>
+          <h2 id="team-title" class="reveal reveal-delay-1">
+            Les hommes et femmes<br />qui font <em>ŌKAMI.</em>
+          </h2>
+        </div>
+
+        <div class="team-grid">
+
+          <article class="team-card reveal">
+            <img
+              class="team-card-img"
+              src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=500&q=75"
+              alt="Lucas Bernard — Chef de cuisine"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="team-card-role">Chef de cuisine</div>
+            <h3 class="team-card-name">Lucas Bernard</h3>
+            <p class="team-card-bio">Ancien de Pic et de L'Arpège, Lucas assure la continuité du service avec une précision chirurgicale. Il est le bras droit d'Hiroshi depuis 2016.</p>
+          </article>
+
+          <article class="team-card reveal reveal-delay-1">
+            <img
+              class="team-card-img"
+              src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=500&q=75"
+              alt="Marie Lefèvre — Sommelière en chef"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="team-card-role">Sommelière en chef</div>
+            <h3 class="team-card-name">Marie Lefèvre</h3>
+            <p class="team-card-bio">Meilleure sommelière de France 2018. Marie compose des accords qui révèlent des dimensions insoupçonnées des plats. Sa cave compte 800 références.</p>
+          </article>
+
+          <article class="team-card reveal reveal-delay-2">
+            <img
+              class="team-card-img"
+              src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=75"
+              alt="Élodie Morin — Cheffe pâtissière"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="team-card-role">Cheffe pâtissière</div>
+            <h3 class="team-card-name">Élodie Morin</h3>
+            <p class="team-card-bio">Formée à l'École Ferrandi et chez Pierre Hermé, Élodie signe des desserts qui prolongent l'expérience du repas sans jamais l'alourdir.</p>
+          </article>
+
+          <article class="team-card reveal reveal-delay-1">
+            <img
+              class="team-card-img"
+              src="https://images.unsplash.com/photo-1566554273541-37a9ca77b91f?w=500&q=75"
+              alt="Antoine Rousseau — Maître d'hôtel"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="team-card-role">Maître d'hôtel</div>
+            <h3 class="team-card-name">Antoine Rousseau</h3>
+            <p class="team-card-bio">Vingt ans de salle dans les plus grandes maisons parisiennes. Antoine dirige le service avec une discrétion absolue — sa présence se remarque par son absence de friction.</p>
+          </article>
+
+          <article class="team-card reveal reveal-delay-2">
+            <img
+              class="team-card-img"
+              src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=500&q=75"
+              alt="Kenji Watanabe — Chef poissonnier"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="team-card-role">Chef poissonnier</div>
+            <h3 class="team-card-name">Kenji Watanabe</h3>
+            <p class="team-card-bio">Arrivé de Tokyo en 2020, Kenji maîtrise les techniques de découpe japonaise avec une virtuosité rare. Ses préparations de poissons sont devenues signature.</p>
+          </article>
+
+          <article class="team-card reveal reveal-delay-3">
+            <img
+              class="team-card-img"
+              src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=500&q=75"
+              alt="Sophie Dumas — Responsable de salle"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+            <div class="team-card-role">Responsable de salle</div>
+            <h3 class="team-card-name">Sophie Dumas</h3>
+            <p class="team-card-bio">Sophie gère les réservations et accueille chaque client comme si c'était la première fois qu'ŌKAMI ouvrait ses portes. Son sens du détail est légendaire en interne.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Rejoindre l'équipe -->
+    <section class="section section--darker" aria-label="Recrutement">
+      <div class="container--narrow" style="text-align:center;">
+        <p class="section-eyebrow reveal" style="justify-content:center;">Carrières</p>
+        <h2 class="reveal reveal-delay-1">Rejoindre <em>ŌKAMI.</em></h2>
+        <p class="reveal reveal-delay-2" style="margin: var(--space-sm) auto var(--space-md); max-width:480px;">
+          Nous recherchons des personnes qui partagent notre exigence. Pas des CV parfaits — des caractères solides, capables de grandir dans un environnement de haute pression.
+        </p>
+        <a href="contact.html" class="btn btn--ghost reveal reveal-delay-3" data-page>
+          Nous contacter <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+          <p>L'excellence culinaire, sans compromis.<br />Deux étoiles Michelin. Paris, France.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="about.html">Notre histoire</a></li>
+            <li><a href="chef.html">Le Chef</a></li>
+            <li><a href="menu.html" data-page>Menu</a></li>
+            <li><a href="gallery.html" data-page>Galerie</a></li>
+            <li><a href="events.html" data-page>Événements</a></li>
+            <li><a href="contact.html" data-page>Contact</a></li>
+            <li><a href="reservation.html" data-page>Réservation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Horaires</h5>
+          <address>Mar – Ven : 19h – 22h30<br /><br />Samedi : 12h – 14h30 &amp; 19h – 23h00<br /><br />Dim &amp; Lun : Fermé</address>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <address>
+            12 Rue de la Paix, 75002 Paris<br /><br />
+            <a href="tel:+33142601234">+33 1 42 60 12 34</a><br />
+            <a href="mailto:contact@okami-paris.fr">contact@okami-paris.fr</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 ŌKAMI — Tous droits réservés.</p>
+        <p>Conçu avec rigueur &amp; ambition.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="L'histoire, la philosophie et le concept culinaire du restaurant ŌKAMI — gastronomie d'exception à Paris." />
+  <title>Notre Histoire — ŌKAMI Restaurant Gastronomique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Navigation principale — identique sur toutes les pages -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+    <ul class="nav-links" role="list">
+      <li><a href="about.html" class="active">Notre histoire</a></li>
+      <li><a href="chef.html">Le Chef</a></li>
+      <li><a href="menu.html" data-page>Menu</a></li>
+      <li><a href="gallery.html" data-page>Galerie</a></li>
+      <li><a href="events.html" data-page>Événements</a></li>
+      <li><a href="contact.html" data-page>Contact</a></li>
+      <li><a href="reservation.html" class="nav-reserve" data-page>Réserver</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu mobile">
+    <a href="index.html">Accueil</a>
+    <a href="about.html">Notre histoire</a>
+    <a href="chef.html">Le Chef</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Galerie</a>
+    <a href="events.html">Événements</a>
+    <a href="contact.html">Contact</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+
+  <!-- En-tête de page -->
+  <header class="page-header" role="banner">
+    <div class="container--narrow">
+      <p class="section-eyebrow">Depuis 2007</p>
+      <h1 class="reveal">Notre <em>histoire.</em></h1>
+      <div class="separator"><span>✦</span></div>
+      <p class="reveal reveal-delay-1">
+        ŌKAMI est né d'une conviction simple : que la grande cuisine n'est pas réservée à l'élite,<br />
+        mais à quiconque choisit de prendre le temps de la vivre.
+      </p>
+    </div>
+  </header>
+
+  <main role="main">
+
+    <!-- Section : Concept — image + texte côte à côte -->
+    <section id="concept" class="section" aria-labelledby="concept-title">
+      <div class="container">
+        <div class="concept-grid">
+
+          <div class="concept-image-wrap reveal">
+            <img
+              class="concept-image"
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80"
+              alt="Salle principale du restaurant ŌKAMI — tables dressées, lumière tamisée"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+          </div>
+
+          <div class="concept-text">
+            <p class="section-eyebrow reveal">Le lieu</p>
+            <h2 id="concept-title" class="reveal reveal-delay-1">
+              Un espace pensé<br />pour <em>l'essentiel.</em>
+            </h2>
+            <p class="reveal reveal-delay-2">
+              Niché au cœur du 2e arrondissement de Paris, ŌKAMI occupe un hôtel particulier du XVIIIe siècle entièrement repensé. L'architecture intérieure, confiée au studio Blanc Architectes, joue sur la tension entre l'histoire du bâtiment et une épure contemporaine assumée.
+            </p>
+            <p class="reveal reveal-delay-3">
+              Quarante couverts. Pas un de plus. Ce choix n'est pas une contrainte — c'est une décision. Il garantit que chaque table reçoit l'attention qu'elle mérite, que chaque plat quitte la cuisine au moment exact où il doit être servi.
+            </p>
+            <p class="reveal reveal-delay-3">
+              Chez ŌKAMI, le silence est un matériau. La lumière, un assaisonnement. L'espace, une invitation à ralentir.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section : Philosophie culinaire -->
+    <section id="philosophy" class="section section--dark" aria-labelledby="philosophy-title">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-eyebrow reveal">Philosophie</p>
+          <h2 id="philosophy-title" class="reveal reveal-delay-1">
+            Ce en quoi<br />nous <em>croyons.</em>
+          </h2>
+          <p class="reveal reveal-delay-2" style="max-width:560px; margin: 0 auto;">
+            Trois principes fondateurs, appliqués sans compromis depuis l'ouverture.
+          </p>
+        </div>
+
+        <div class="philosophy-grid">
+          <div class="philosophy-card reveal reveal-delay-1">
+            <div class="philosophy-icon" aria-hidden="true">◈</div>
+            <h3>Le produit avant tout</h3>
+            <p>Nous ne travaillons qu'avec des producteurs dont nous connaissons le nom, le terrain, et la méthode. La carte change selon ce que nous recevons le matin — pas l'inverse.</p>
+          </div>
+          <div class="philosophy-card reveal reveal-delay-2">
+            <div class="philosophy-icon" aria-hidden="true">◇</div>
+            <h3>La technique au service du goût</h3>
+            <p>Nos cuisiniers maîtrisent les techniques classiques et contemporaines. Nous les utilisons quand elles servent le plat — jamais pour impressionner.</p>
+          </div>
+          <div class="philosophy-card reveal reveal-delay-3">
+            <div class="philosophy-icon" aria-hidden="true">◉</div>
+            <h3>L'expérience comme totalité</h3>
+            <p>Un grand repas ne se résume pas à l'assiette. C'est la lumière, la musique, le service, le silence entre deux conversations. Nous travaillons chaque détail.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section : Histoire / Timeline -->
+    <section id="history" class="section" aria-labelledby="history-title">
+      <div class="container">
+        <div class="concept-grid">
+
+          <div class="concept-text">
+            <p class="section-eyebrow reveal">Chronologie</p>
+            <h2 id="history-title" class="reveal reveal-delay-1">
+              Dix-huit ans<br />de <em>rigueur.</em>
+            </h2>
+            <p class="reveal reveal-delay-2" style="margin-bottom: var(--space-md);">
+              ŌKAMI n'est pas né du hasard. Chaque étape a été construite, pensée, voulue.
+            </p>
+
+            <div class="timeline reveal reveal-delay-2">
+              <div class="timeline-item">
+                <div class="timeline-year">2007</div>
+                <div class="timeline-title">Ouverture d'ŌKAMI</div>
+                <div class="timeline-desc">Hiroshi Tanaka ouvre ŌKAMI avec 20 couverts et une carte de 3 entrées, 3 plats, 3 desserts. La presse gastronomique retient son souffle.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-year">2009</div>
+                <div class="timeline-title">Première étoile Michelin</div>
+                <div class="timeline-desc">Deux ans après l'ouverture, le guide Michelin récompense la régularité et l'originalité de la cuisine d'ŌKAMI. L'équipe double de taille.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-year">2014</div>
+                <div class="timeline-title">Deuxième étoile et extension</div>
+                <div class="timeline-desc">La salle passe à 40 couverts après la rénovation de l'hôtel particulier. La deuxième étoile valide sept ans de travail quotidien.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-year">2019</div>
+                <div class="timeline-title">Cave à vins et sommelier en chef</div>
+                <div class="timeline-desc">Arrivée de Marie Lefèvre, meilleure sommelier de France 2018. La cave atteint 800 références, dont 120 disponibles au verre.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-year">2025</div>
+                <div class="timeline-title">Menu Omakase & table du Chef</div>
+                <div class="timeline-desc">Lancement du menu Omakase — 12 services face aux cuisines. Une expérience limitée à 6 convives par service, sur liste d'attente uniquement.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-image-wrap reveal">
+            <img
+              class="concept-image"
+              src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=900&q=80"
+              alt="Détail d'un dressage en cuisine — mains du chef au travail"
+              loading="lazy"
+              onerror="this.src='assets/images/fallback.jpg'"
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section : Engagements durables -->
+    <section id="commitments" class="section section--darker" aria-labelledby="commitments-title">
+      <div class="container--narrow" style="text-align:center;">
+        <p class="section-eyebrow reveal" style="justify-content:center;">Responsabilité</p>
+        <h2 id="commitments-title" class="reveal reveal-delay-1">
+          Cuisiner bien,<br />c'est aussi <em>penser loin.</em>
+        </h2>
+        <p class="reveal reveal-delay-2" style="margin: var(--space-sm) auto var(--space-lg); max-width:520px;">
+          ŌKAMI s'engage depuis 2015 dans une démarche de cuisine responsable : circuits courts, zéro gaspillage, énergie renouvelable, rémunération équitable de nos fournisseurs.
+        </p>
+        <div style="display:flex; justify-content:center; gap:var(--space-lg); flex-wrap:wrap;" class="reveal reveal-delay-3">
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--color-gold);line-height:1;">100%</div>
+            <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--color-text-muted);margin-top:4px;">Produits français</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--color-gold);line-height:1;">0</div>
+            <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--color-text-muted);margin-top:4px;">Gaspillage alimentaire</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--color-gold);line-height:1;">12</div>
+            <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--color-text-muted);margin-top:4px;">Producteurs partenaires</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--dark" aria-label="Appel à action">
+      <div class="container--narrow" style="text-align:center;">
+        <h2 class="reveal">Venez vivre<br />l'<em>expérience.</em></h2>
+        <p class="reveal reveal-delay-1" style="margin: var(--space-sm) auto var(--space-md); max-width:400px;">
+          Chaque table est une promesse. Chaque repas, une occasion de souvenir.
+        </p>
+        <div style="display:flex;justify-content:center;gap:var(--space-md);flex-wrap:wrap;" class="reveal reveal-delay-2">
+          <a href="reservation.html" class="btn btn--primary btn--large" data-page>
+            Réserver une table <span class="btn-arrow">→</span>
+          </a>
+          <a href="menu.html" class="btn btn--outline" data-page>Découvrir le menu</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+          <p>L'excellence culinaire, sans compromis.<br />Deux étoiles Michelin. Paris, France.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="about.html">Notre histoire</a></li>
+            <li><a href="chef.html">Le Chef</a></li>
+            <li><a href="menu.html" data-page>Menu</a></li>
+            <li><a href="gallery.html" data-page>Galerie</a></li>
+            <li><a href="events.html" data-page>Événements</a></li>
+            <li><a href="contact.html" data-page>Contact</a></li>
+            <li><a href="reservation.html" data-page>Réservation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Horaires</h5>
+          <address>
+            Mar – Ven : 19h – 22h30<br /><br />
+            Samedi : 12h – 14h30<br />
+            &amp; 19h – 23h00<br /><br />
+            Dim &amp; Lun : Fermé
+          </address>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <address>
+            12 Rue de la Paix, 75002 Paris<br /><br />
+            <a href="tel:+33142601234">+33 1 42 60 12 34</a><br />
+            <a href="mailto:contact@okami-paris.fr">contact@okami-paris.fr</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 ŌKAMI — Tous droits réservés.</p>
+        <p>Conçu avec rigueur &amp; ambition.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
