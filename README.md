@@ -1,47 +1,50 @@
-﻿# okami-restaurant
+# okami-restaurant
 
-Site vitrine d'un restaurant fictif : 3 pages, menu chargé depuis un fichier JSON, formulaire de réservation validé côté client. TypeScript, HTML et CSS, sans framework.
+Site vitrine d'un restaurant fictif : 8 pages, menu chargé depuis un fichier JSON, deux formulaires validés côté client. TypeScript, HTML et CSS, sans framework.
 
-**Projet de démonstration** : le restaurant, son nom et ses contenus sont inventés.
+**Projet de démonstration** : le restaurant, les personnes, les adresses et les coordonnées sont inventés. Les photos sont des images d'illustration.
 
-**Démo** : https://anthonyturpindev.github.io/okami-restaurant/ · [Changelog](CHANGELOG.md)
+[Changelog](CHANGELOG.md) · [Architecture](docs/architecture.md)
 
-![Aperçu du site](docs/screenshot.png)
 
 ## Pages
 
 | Page | Contenu |
 |---|---|
-| `index.html` | Accueil : présentation, concept, chef, galerie, appel à la réservation |
+| `index.html` | Accueil : présentation, chef, galerie, appel à la réservation |
+| `about.html` | Histoire, philosophie, chronologie, engagements |
+| `chef.html` | Portrait du chef et de la brigade |
 | `menu.html` | Menu par catégories, chargé depuis `data/menu.json` |
-| `reservation.html` | Formulaire de réservation avec validation |
+| `gallery.html` | Galerie de photos |
+| `events.html` | Privatisation et événements |
+| `contact.html` | Coordonnées, horaires, formulaire de contact |
+| `reservation.html` | Formulaire de réservation |
 
 ## Fonctionnalités
 
-- Barre de navigation fixe, lien actif selon la section visible, menu mobile
-- Défilement fluide sur les liens d'ancre
-- Menu dynamique : lecture de `menu.json` avec `fetch()`, rendu par catégorie, onglets
-- Formulaire : validation champ par champ (au `blur` et à l'envoi), messages d'erreur, date minimale du jour
-- Notification (toast) de confirmation ou d'erreur
-- Affichage adapté mobile, tablette et ordinateur
-- Animations d'apparition, désactivées si `prefers-reduced-motion` est activé
+- Navigation fixe, menu mobile, page courante marquée (`aria-current`)
+- Menu dynamique : lecture de `menu.json` avec `fetch()`, onglets par catégorie
+- Deux formulaires avec validation champ par champ, messages d'erreur liés aux champs
+- Date minimale du jour sur la réservation, couverts limités à 6
+- Notification (toast), apparition au scroll, parallax léger sur l'accueil
+- Affichage adapté à 1024, 768 et 480 px
+- `prefers-reduced-motion` respecté en CSS et en JavaScript
 
 ## Stack
 
 | Couche | Technologie |
 |---|---|
-| Structure | HTML5 sémantique, attributs ARIA |
+| Structure | HTML5 sémantique, ARIA |
 | Style | CSS (variables, grid, flexbox) |
-| Logique | TypeScript, compilé en JavaScript |
+| Logique | TypeScript strict, compilé en JavaScript |
 | Données | JSON |
-| Polices | Google Fonts (Cormorant Garamond, Jost) |
-| Images | Unsplash |
+| Polices / images | Google Fonts / Unsplash |
 
 Aucun framework. Seule dépendance de développement : TypeScript.
 
 ## Lancer le projet
 
-Prérequis : Node.js 18 ou plus récent, Python 3 (pour le serveur local).
+Prérequis : Node.js 18 ou plus récent, Python 3.
 
 ```bash
 git clone https://github.com/AnthonyTurpinDev/okami-restaurant.git
@@ -51,9 +54,7 @@ npm run build
 npm run serve
 ```
 
-Ouvre ensuite http://localhost:8080.
-
-Un serveur local est nécessaire : `fetch()` et les modules JavaScript ne fonctionnent pas en ouvrant le fichier directement (`file://`).
+Ouvre http://localhost:8080. Un serveur local est nécessaire : `fetch()` et les modules ne fonctionnent pas en `file://`.
 
 | Commande | Rôle |
 |---|---|
@@ -65,29 +66,29 @@ Un serveur local est nécessaire : `fetch()` et les modules JavaScript ne foncti
 
 ```
 okami-restaurant/
-├── index.html, menu.html, reservation.html
+├── *.html        # 8 pages
 ├── src/          # sources TypeScript (à modifier)
 ├── js/           # JavaScript compilé (versionné pour GitHub Pages)
 ├── css/          # style, layout, components, responsive
 ├── data/         # menu.json
-├── assets/       # images locales
 ├── docs/         # capture d'écran, architecture
 ├── package.json
 └── tsconfig.json
 ```
 
-Les fichiers de `js/` sont générés : modifie `src/`, puis lance `npm run build`. Détails dans [docs/architecture.md](docs/architecture.md).
-
 ## Limites connues
 
-- Le formulaire n'envoie rien : la soumission est simulée côté client, aucune donnée n'est enregistrée.
-- Le menu est statique (`menu.json`), sans back-office.
+- Les deux formulaires n'envoient rien : la soumission est simulée, aucune donnée n'est enregistrée.
+- Dans la réservation, un échec d'envoi est simulé exprès une fois sur vingt.
+- Le créneau du déjeuner (samedi uniquement) n'est pas contrôlé par le code.
+- Le menu est statique, sans back-office.
+- La navigation et le pied de page sont recopiés dans les 8 pages.
 - Les images viennent d'Unsplash et nécessitent une connexion.
-- Pas de tests automatisés.
+- Pas de tests automatisés, pas d'audit d'accessibilité : aucune conformité n'est revendiquée.
 
 ## Crédits
 
-Photos : [Unsplash](https://unsplash.com), selon leur licence.
+Photos : [Unsplash](https://unsplash.com). Polices : Google Fonts.
 
 ## Auteur
 
