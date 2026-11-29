@@ -1,19 +1,25 @@
 /**
- * reservation.js — Form validation, async submit simulation, user feedback.
- * Imported as type="module" in reservation.html.
+ * reservation.ts : validation du formulaire et envoi simulé.
+ * Chargé en type="module" dans reservation.html.
  */
 import { CONFIG } from './config.js';
 import { Toast } from './main.js';
+/* ---------- Éléments de la page ---------- */
 const form = document.getElementById('reservationForm');
 const submitBtn = document.getElementById('submitBtn');
 const formMessage = document.getElementById('formMessage');
-/* validators — each key matches a form field id, returns true if value is valid */
+// Récupère un champ par son id
+function getField(id) {
+    return document.getElementById(id);
+}
+/* ---------- Règles de validation ---------- */
+// Chaque règle reçoit la valeur du champ et renvoie true si elle est valide
 const validators = {
-    firstName: v => v.trim().length >= CONFIG.MIN_NAME_LENGTH,
-    lastName: v => v.trim().length >= CONFIG.MIN_NAME_LENGTH,
-    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
-    phone: v => /^[\d\s+\-.]{7,}$/.test(v.trim()),
-    date: v => {
+    firstName: (v) => v.trim().length >= CONFIG.MIN_NAME_LENGTH,
+    lastName: (v) => v.trim().length >= CONFIG.MIN_NAME_LENGTH,
+    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+    phone: (v) => /^[\d\s+\-.]{7,}$/.test(v.trim()),
+    date: (v) => {
         if (!v)
             return false;
         const selected = new Date(v);
@@ -21,146 +27,177 @@ const validators = {
         today.setHours(0, 0, 0, 0);
         return selected >= today;
     },
-    time: v => v !== '',
-    guests: v => {
-        const n = parseInt(v);
+    time: (v) => v !== '',
+    guests: (v) => {
+        const n = parseInt(v, 10);
         return n >= 1 && n <= CONFIG.MAX_GUESTS;
     },
-    consent: () => document.getElementById('consent')?.checked === true,
+    // La case à cocher se lit avec "checked", pas avec "value"
+    consent: () => {
+        const box = document.getElementById('consent');
+        return box?.checked === true;
+    },
 };
 const errorMessages = {
-    firstName: 'Prénom requis (min. 2 caractères).',
-    lastName: 'Nom requis (min. 2 caractères).',
+    firstName: 'Prénom requis (2 caractères minimum).',
+    lastName: 'Nom requis (2 caractères minimum).',
     email: 'Adresse email invalide.',
     phone: 'Numéro de téléphone invalide.',
-    date: 'Date invalide — choisissez aujourd\'hui ou une date future.',
+    date: "Date invalide : choisissez aujourd'hui ou une date future.",
     time: 'Veuillez sélectionner un créneau.',
-    guests: `Nombre de couverts invalide (1–${CONFIG.MAX_GUESTS}).`,
+    guests: `Nombre de couverts invalide (1 à ${CONFIG.MAX_GUESTS}).`,
     consent: 'Vous devez accepter les conditions.',
 };
-/* setMinDate — prevents selecting a past date in the date input */
+// La liste des champs, typée, pour pouvoir faire des boucles
+const fieldIds = Object.keys(validators);
+/* ---------- Affichage des erreurs ---------- */
+// Empêche de choisir une date passée
 function setMinDate() {
-    const dateInput = document.getElementById('date');
-    if (dateInput)
+    const dateInput = getField('date');
+    if (dateInput) {
         dateInput.min = new Date().toISOString().split('T')[0];
+    }
 }
-/* showFieldError — attaches an inline error message below the field */
+// Affiche un message d'erreur sous le champ
 function showFieldError(fieldId, message) {
-    const field = document.getElementById(fieldId);
+    const field = getField(fieldId);
     if (!field)
         return;
     field.classList.add('invalid');
-    if (!document.getElementById(`err-${fieldId}`)) {
-        const err = document.createElement('small');
-        err.id = `err-${fieldId}`;
-        err.style.cssText = 'display:block;color:#e07070;font-size:0.72rem;margin-top:4px;';
-        err.textContent = message;
-        field.parentNode.appendChild(err);
-    }
+    // On n'ajoute le message qu'une seule fois
+    if (document.getElementById(`err-${fieldId}`))
+        return;
+    const error = document.createElement('small');
+    error.id = `err-${fieldId}`;
+    error.style.cssText = 'display:block;color:#e07070;font-size:0.72rem;margin-top:4px;';
+    error.textContent = message;
+    field.parentNode?.appendChild(error);
 }
-/* clearFieldError — removes the inline error and invalid state from a field */
+// Retire l'erreur d'un champ
 function clearFieldError(fieldId) {
-    document.getElementById(fieldId)?.classList.remove('invalid');
+    getField(fieldId)?.classList.remove('invalid');
     document.getElementById(`err-${fieldId}`)?.remove();
 }
-/* attachLiveValidation — clears errors in real time as the user corrects fields */
+// Efface l'erreur dès que le champ est corrigé
 function attachLiveValidation() {
-    Object.keys(validators).forEach(fieldId => {
-        const field = document.getElementById(fieldId);
+    fieldIds.forEach((fieldId) => {
+        const field = getField(fieldId);
         if (!field)
             return;
-        const event = field.type === 'checkbox' ? 'change' : 'blur';
-        field.addEventListener(event, () => {
-            if (validators[fieldId](field.value))
+        const eventName = field.type === 'checkbox' ? 'change' : 'blur';
+        field.addEventListener(eventName, () => {
+            if (validators[fieldId](field.value)) {
                 clearFieldError(fieldId);
+            }
         });
     });
 }
-/* validateForm — runs all validators, shows errors, returns overall validity */
+/* ---------- Validation et données ---------- */
+// Vérifie tous les champs, affiche les erreurs, renvoie true si tout est bon
 function validateForm() {
     let valid = true;
-    Object.keys(validators).forEach(fieldId => {
-        const field = document.getElementById(fieldId);
-        const value = field?.value ?? '';
-        if (!validators[fieldId](value)) {
-            showFieldError(fieldId, errorMessages[fieldId]);
-            valid = false;
+    fieldIds.forEach((fieldId) => {
+        const value = getField(fieldId)?.value ?? '';
+        if (validators[fieldId](value)) {
+            clearFieldError(fieldId);
         }
         else {
-            clearFieldError(fieldId);
+            showFieldError(fieldId, errorMessages[fieldId]);
+            valid = false;
         }
     });
     return valid;
 }
-/* collectFormData — returns a plain object with all field values */
+// Lit la valeur d'un champ (texte vide si le champ n'existe pas)
+function readValue(id) {
+    return getField(id)?.value.trim() ?? '';
+}
+// Récupère toutes les valeurs du formulaire
 function collectFormData() {
     return {
-        firstName: document.getElementById('firstName')?.value.trim(),
-        lastName: document.getElementById('lastName')?.value.trim(),
-        email: document.getElementById('email')?.value.trim(),
-        phone: document.getElementById('phone')?.value.trim(),
-        date: document.getElementById('date')?.value,
-        time: document.getElementById('time')?.value,
-        guests: document.getElementById('guests')?.value,
-        message: document.getElementById('message')?.value.trim(),
+        firstName: readValue('firstName'),
+        lastName: readValue('lastName'),
+        email: readValue('email'),
+        phone: readValue('phone'),
+        date: readValue('date'),
+        time: readValue('time'),
+        guests: readValue('guests'),
+        message: readValue('message'),
     };
 }
-/* simulateSubmit — mimics an async API call with a realistic delay */
+/* ---------- Envoi simulé ---------- */
+// Simule un appel serveur : attend un moment, échoue 1 fois sur 20
 function simulateSubmit(data) {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            Math.random() > 0.05 ? resolve(data) : reject(new Error('Server error'));
+            if (Math.random() > 0.05) {
+                resolve(data);
+            }
+            else {
+                reject(new Error('Erreur serveur simulée'));
+            }
         }, CONFIG.SUBMIT_SIMULATION);
     });
 }
-/* setLoading — disables the button and updates its label during submission */
+// Désactive le bouton pendant l'envoi
 function setLoading(isLoading) {
     if (!submitBtn)
         return;
     submitBtn.disabled = isLoading;
     submitBtn.textContent = isLoading ? 'Envoi en cours…' : 'Confirmer la réservation';
 }
-/* showFormMessage — displays a success or error banner below the form */
+// Affiche le message de succès ou d'erreur sous le formulaire
 function showFormMessage(type, text) {
     if (!formMessage)
         return;
     formMessage.textContent = text;
     formMessage.className = `form-message ${type}`;
 }
-/* formatDateFR — formats an ISO date string to French long format */
+// Transforme "2026-12-24" en "jeudi 24 décembre 2026"
 function formatDateFR(dateStr) {
     if (!dateStr)
         return '';
     return new Date(`${dateStr}T00:00:00`).toLocaleDateString('fr-FR', {
-        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
     });
 }
-/* handleSubmit — orchestrates validation, async submit, and user feedback */
-async function handleSubmit(e) {
-    e.preventDefault();
+/* ---------- Soumission ---------- */
+async function handleSubmit(event) {
+    event.preventDefault();
+    if (!form)
+        return;
     if (formMessage)
         formMessage.className = 'form-message';
+    // 1. Validation : on s'arrête au premier champ invalide
     if (!validateForm()) {
         const firstInvalid = form.querySelector('.invalid');
         firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         firstInvalid?.focus();
         return;
     }
+    // 2. On lit les données avant de vider le formulaire
     const data = collectFormData();
     setLoading(true);
+    // 3. Envoi simulé
     try {
         await simulateSubmit(data);
         setLoading(false);
         form.reset();
-        showFormMessage('success', `✓ Merci ${data.firstName} ! Réservation confirmée pour le ${formatDateFR(data.date)} à ${data.time}.`);
-        Toast.show('Réservation confirmée — à très bientôt !');
-        setTimeout(() => formMessage?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+        showFormMessage('success', `Merci ${data.firstName} ! Réservation confirmée pour le ${formatDateFR(data.date)} à ${data.time}.`);
+        Toast.show('Réservation confirmée, à très bientôt !');
+        setTimeout(() => {
+            formMessage?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
     }
     catch {
         setLoading(false);
         showFormMessage('error', 'Une erreur est survenue. Veuillez réessayer ou nous appeler directement.');
     }
 }
+/* ---------- Démarrage ---------- */
 document.addEventListener('DOMContentLoaded', () => {
     setMinDate();
     attachLiveValidation();

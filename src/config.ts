@@ -22,5 +22,5 @@ export const CONFIG = {
 
   /* Formulaire */
   MIN_NAME_LENGTH: 2,
-  MAX_GUESTS: 20,
+  MAX_GUESTS: 6,
 } as const;
