@@ -10,7 +10,7 @@ const tabsContainer  = document.getElementById('menuTabs');
 const menuContainer  = document.getElementById('menuContainer');
 
 /* renderMenuItem — builds the HTML string for a single dish card */
-function renderMenuItem(item) {
+function renderMenuItem(item: Dish) {
   const tag = item.tag ? `<span class="menu-tag">${item.tag}</span>` : '';
   return `
     <article class="menu-card reveal">
@@ -25,7 +25,7 @@ function renderMenuItem(item) {
 }
 
 /* renderMenu — injects tabs and panels from parsed JSON data */
-function renderMenu(data) {
+function renderMenu(data: MenuData) {
   if (!tabsContainer || !menuContainer) return;
 
   tabsContainer.innerHTML = '';
@@ -55,14 +55,14 @@ function renderMenu(data) {
 
 /* attachTabEvents — switches active tab and panel on click */
 function attachTabEvents() {
-  const tabs = document.querySelectorAll('.menu-tab');
+  const tabs = document.querySelectorAll<HTMLElement>('.menu-tab');
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
 
-      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll<HTMLElement>('.menu-panel').forEach(p => p.classList.remove('active'));
       document.getElementById(`panel-${tab.dataset.target}`)?.classList.add('active');
 
       observeNewRevealEls();
@@ -72,7 +72,7 @@ function attachTabEvents() {
 
 /* observeNewRevealEls — re-runs the reveal observer on newly visible cards */
 function observeNewRevealEls() {
-  document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+  document.querySelectorAll<HTMLElement>('.reveal:not(.visible)').forEach(el => {
     Reveal.observer.observe(el);
   });
 }
@@ -96,3 +96,20 @@ async function loadMenu() {
 }
 
 document.addEventListener('DOMContentLoaded', loadMenu);
+// ts-fix : types du menu (à comparer avec data/menu.json)
+interface Dish {
+  name: string;
+  description: string;
+  price: number | string;
+  tags?: string[];
+}
+
+interface Category {
+  id: string;
+  name: string;
+  items: Dish[];
+}
+
+interface MenuData {
+  categories: Category[];
+}

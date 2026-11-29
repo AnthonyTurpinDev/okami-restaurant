@@ -16,8 +16,8 @@ window.addEventListener('scroll', handleNavbarScroll, { passive: true });
 handleNavbarScroll();
 
 /* Active nav link — highlights anchor matching the visible section */
-const sections   = document.querySelectorAll('section[id]');
-const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+const sections   = document.querySelectorAll<HTMLElement>('section[id]');
+const navAnchors = document.querySelectorAll<HTMLElement>('.nav-links a[href^="#"]');
 
 function highlightActiveNav() {
   const scrollPos = window.scrollY + CONFIG.SCROLL_OFFSET + 40;
@@ -26,7 +26,7 @@ function highlightActiveNav() {
                    scrollPos < section.offsetTop + section.offsetHeight;
     if (inView) {
       navAnchors.forEach(a => a.classList.remove('active'));
-      document.querySelector(`.nav-links a[href="#${section.id}"]`)
+      document.querySelector<HTMLElement>(`.nav-links a[href="#${section.id}"]`)
               ?.classList.add('active');
     }
   });
@@ -39,7 +39,7 @@ const Hamburger = (() => {
   const btn  = document.getElementById('hamburger');
   const menu = document.getElementById('mobileMenu');
 
-  function toggle(open) {
+  function toggle(open: boolean) {
     btn?.classList.toggle('open', open);
     menu?.classList.toggle('open', open);
     document.body.style.overflow = open ? 'hidden' : '';
@@ -48,7 +48,7 @@ const Hamburger = (() => {
 
   function init() {
     btn?.addEventListener('click', () => toggle(!btn.classList.contains('open')));
-    menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+    menu?.querySelectorAll<HTMLElement>('a').forEach(a => a.addEventListener('click', () => toggle(false)));
   }
 
   return { init };
@@ -69,7 +69,7 @@ const Reveal = (() => {
   );
 
   function init() {
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll<HTMLElement>('.reveal').forEach(el => observer.observe(el));
   }
 
   return { init, observer };
@@ -79,7 +79,7 @@ Reveal.init();
 export { Reveal };
 
 /* Hero background — subtle parallax on scroll, zoom-out on load */
-const heroBg = document.querySelector('.hero-bg');
+const heroBg = document.querySelector<HTMLElement>('.hero-bg');
 
 if (heroBg) {
   window.addEventListener('load', () => heroBg.classList.add('loaded'));
@@ -91,9 +91,11 @@ if (heroBg) {
 }
 
 /* Smooth scroll — intercepts anchor clicks and scrolls with navbar offset */
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+document.querySelectorAll<HTMLElement>('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', e => {
-    const target = document.querySelector(anchor.getAttribute('href'));
+    const href = anchor.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector<HTMLElement>(href);
     if (!target) return;
     e.preventDefault();
     window.scrollTo({
@@ -107,7 +109,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 const Toast = (() => {
   const el = document.getElementById('toast');
 
-  function show(message, duration = CONFIG.TOAST_DURATION) {
+  function show(message: string, duration: number = CONFIG.TOAST_DURATION) {
     if (!el) return;
     el.textContent = message;
     el.classList.add('show');
@@ -121,7 +123,7 @@ window.showToast = Toast.show;
 export { Toast };
 
 /* Page transition — fades out before navigating to a new page */
-document.querySelectorAll('a[data-page]').forEach(link => {
+document.querySelectorAll<HTMLElement>('a[data-page]').forEach(link => {
   link.addEventListener('click', e => {
     const href = link.getAttribute('href');
     if (!href || href.startsWith('#')) return;
@@ -159,7 +161,7 @@ const CursorDot = (() => {
       dot.style.opacity = '1';
     });
 
-    document.querySelectorAll('a, button, .menu-card').forEach(el => {
+    document.querySelectorAll<HTMLElement>('a, button, .menu-card').forEach(el => {
       el.addEventListener('mouseenter', () => {
         dot.style.transform = 'translate(-50%,-50%) scale(3)';
         dot.style.opacity   = '0.4';
@@ -175,3 +177,10 @@ const CursorDot = (() => {
 })();
 
 CursorDot.init();
+// ts-fix : déclaration de la fonction globale
+declare global {
+  interface Window {
+    showToast: (message: string, duration?: number) => void;
+  }
+}
+export {};
