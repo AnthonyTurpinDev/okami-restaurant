@@ -1,22 +1,101 @@
-/* Lien d'évitement */
+/* ===== Accessibilité ===== */
 .skip-link { position: absolute; left: -9999px; top: 0; z-index: 10000;
   background: var(--color-gold); color: var(--color-black); padding: 0.75rem 1rem; }
 .skip-link:focus { left: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Utilitaires */
+/* ===== Utilitaires ===== */
 .text-center { text-align: center; }
 .eyebrow-center { justify-content: center; }
 .lead-narrow { max-width: 560px; margin: 0 auto; }
 .lead-narrow--spaced { max-width: 520px; margin: var(--space-sm) auto var(--space-lg); }
 .timeline-intro { margin-bottom: var(--space-md); }
+.link-gold { color: var(--color-gold); }
+.title-spaced { margin-bottom: var(--space-md); }
+.title-spaced-sm { margin-bottom: var(--space-sm); }
+.map-note { margin-top: var(--space-sm); font-size: 0.75rem; color: var(--color-text-muted); }
 
-/* Chiffres clés */
+/* ===== Chiffres clés (limités à .stats-row pour ne pas toucher l'accueil) ===== */
 .stats-row { display: flex; justify-content: center; gap: var(--space-lg); flex-wrap: wrap; }
-.stat { text-align: center; }
-.stat-value { font-family: var(--font-display); font-size: 2.5rem; color: var(--color-gold); line-height: 1; }
-.stat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+.stats-row .stat { text-align: center; }
+.stats-row .stat-value { font-family: var(--font-display); font-size: 2.5rem;
+  color: var(--color-gold); line-height: 1; }
+.stats-row .stat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--color-text-muted); margin-top: 4px; }
+.stats-row--left { justify-content: flex-start; margin-top: var(--space-md); }
+.stats-row--left .stat { text-align: left; }
+.stats-row--left .stat-value { font-size: 2rem; }
 
-/* Appel à action */
+/* ===== Appel à action ===== */
 .cta-text { margin: var(--space-sm) auto var(--space-md); max-width: 400px; }
 .cta-actions { display: flex; justify-content: center; gap: var(--space-md); flex-wrap: wrap; }
+
+/* ===== Encadré ===== */
+.callout { background: rgba(201, 168, 76, 0.06); border: 1px solid rgba(201, 168, 76, 0.2);
+  border-left: 3px solid var(--color-gold); padding: var(--space-sm) var(--space-md);
+  margin: var(--space-md) 0; }
+.callout p { font-size: 0.82rem; color: var(--color-text-sub); margin: 0; }
+.callout-title { color: var(--color-gold); font-weight: 400; }
+.callout-price { color: var(--color-white); font-weight: 300; }
+.callout--row { display: flex; align-items: center; gap: 1rem; margin: 0 0 var(--space-md); }
+.callout-icon { color: var(--color-gold); font-size: 1.2rem; }
+
+/* ===== Chef : grille Vision ===== */
+.vision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); }
+.vision-card { background: var(--color-dark-2); padding: var(--space-md); }
+.vision-card .section-eyebrow { margin-bottom: var(--space-sm); }
+
+/* ===== Contact ===== */
+.transport-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--color-border); margin-top: var(--space-md); }
+.transport-card { background: var(--color-dark-2); padding: var(--space-md); text-align: center; }
+.transport-icon { font-size: 2rem; color: var(--color-gold); margin-bottom: var(--space-sm); }
+.transport-card h3 { font-family: var(--font-display); font-weight: 300; font-size: 1.2rem;
+  color: var(--color-white); margin-bottom: 0.5rem; }
+.transport-card p { font-size: 0.83rem; }
+.contact-notes { list-style: none; padding: 0; margin-top: var(--space-md);
+  display: flex; flex-direction: column; gap: var(--space-sm);
+  font-size: 0.85rem; color: var(--color-text-muted); }
+.contact-notes span { color: var(--color-gold); margin-right: 12px; }
+
+/* ===== Événements ===== */
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--color-border); margin-top: var(--space-md); }
+.step-card { background: var(--color-dark); padding: var(--space-md); text-align: center; }
+.step-num { font-family: var(--font-display); font-size: 3rem; line-height: 1;
+  color: rgba(201, 168, 76, 0.15); margin-bottom: 0.5rem; }
+.step-card h3 { font-family: var(--font-display); font-weight: 300; font-size: 1.1rem;
+  color: var(--color-white); margin-bottom: 0.5rem; }
+.step-card p { font-size: 0.8rem; }
+
+/* ===== Menu ===== */
+.menu-cta { text-align: center; margin-top: var(--space-lg); }
+.menu-cta p { color: var(--color-text-muted); margin-bottom: var(--space-sm); font-size: 0.85rem; }
+
+/* ===== Formulaires ===== */
+.form-eyebrow { margin-bottom: var(--space-sm); }
+.form-control--textarea { resize: vertical; min-height: 120px; }
+.field-error { display: block; color: #e07070; font-size: 0.72rem; margin-top: 4px; }
+.form-consent { display: flex; align-items: flex-start; gap: 12px; margin-top: var(--space-sm); }
+.form-consent input { width: 16px; height: 16px; margin-top: 3px; flex-shrink: 0;
+  accent-color: var(--color-gold); cursor: pointer; }
+.form-consent label { font-size: 0.78rem; color: var(--color-text-muted); cursor: pointer;
+  letter-spacing: 0.02em; text-transform: none; }
+
+/* ===== Réservation ===== */
+.reservation-map { margin-top: var(--space-md); }
+.info-line-value a { color: var(--color-text-sub); }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--color-border); margin-top: var(--space-md); }
+.feature-card { background: var(--color-dark); padding: var(--space-md); text-align: center; }
+.feature-icon { font-size: 2rem; color: var(--color-gold); margin-bottom: 1rem; }
+.feature-card h3 { font-family: var(--font-display); font-weight: 300; font-size: 1.3rem; margin-bottom: 0.5rem; }
+.feature-card p { font-size: 0.82rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .vision-grid, .transport-grid, .feature-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .steps-grid { grid-template-columns: 1fr; } }
