@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Contactez ŌKAMI — adresse, horaires, téléphone, formulaire. 12 Rue de la Paix, Paris 2e." />
-  <title>Contact — ŌKAMI Restaurant Gastronomique</title>
+  <meta name="description" content="Coordonnées, horaires et formulaire de contact de ŌKAMI, restaurant fictif créé pour un projet de démonstration." />
+  <title>Contact | ŌKAMI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -14,202 +15,152 @@
 </head>
 <body>
 
-  <nav id="navbar" role="navigation" aria-label="Navigation principale">
-    <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+  <a href="#main" class="skip-link">Aller au contenu</a>
+
+  <nav id="navbar" aria-label="Navigation principale">
+    <a href="index.html" class="nav-logo" data-page>Ō<span>K</span>AMI</a>
     <ul class="nav-links" role="list">
-      <li><a href="about.html">Notre histoire</a></li>
-      <li><a href="chef.html">Le Chef</a></li>
+      <li><a href="about.html" data-page>Notre histoire</a></li>
+      <li><a href="chef.html" data-page>Le Chef</a></li>
       <li><a href="menu.html" data-page>Menu</a></li>
       <li><a href="gallery.html" data-page>Galerie</a></li>
       <li><a href="events.html" data-page>Événements</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
       <li><a href="reservation.html" class="nav-reserve" data-page>Réserver</a></li>
     </ul>
-    <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+    <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
-  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true">
-    <a href="index.html">Accueil</a>
-    <a href="about.html">Notre histoire</a>
-    <a href="chef.html">Le Chef</a>
-    <a href="menu.html">Menu</a>
-    <a href="gallery.html">Galerie</a>
-    <a href="events.html">Événements</a>
-    <a href="contact.html">Contact</a>
-    <a href="reservation.html">Réserver</a>
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu mobile">
+    <a href="index.html" data-page>Accueil</a>
+    <a href="about.html" data-page>Notre histoire</a>
+    <a href="chef.html" data-page>Le Chef</a>
+    <a href="menu.html" data-page>Menu</a>
+    <a href="gallery.html" data-page>Galerie</a>
+    <a href="events.html" data-page>Événements</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+    <a href="reservation.html" data-page>Réserver</a>
   </div>
 
-  <header class="page-header" role="banner">
+  <header class="page-header">
     <div class="container--narrow">
       <p class="section-eyebrow">Nous trouver</p>
-      <h1 class="reveal">Contact <em>&amp; accès.</em></h1>
-      <div class="separator"><span>✦</span></div>
+      <h1 class="reveal">Contact <em>et accès.</em></h1>
+      <div class="separator" aria-hidden="true"><span>✦</span></div>
       <p class="reveal reveal-delay-1">
-        Pour toute question, demande de privatisation, ou simplement pour échanger —<br />
+        Pour toute question, demande de privatisation ou simple échange,<br />
         nous sommes disponibles du mardi au samedi.
       </p>
     </div>
   </header>
 
-  <main role="main">
+  <main id="main">
 
-    <!-- Carte + Infos pratiques -->
+    <!-- Carte et informations pratiques -->
     <section id="location" class="section" aria-labelledby="location-title">
       <div class="container">
         <div class="contact-grid">
 
-          <!-- Carte stylisée -->
           <div class="reveal">
-            <div class="contact-map" role="img" aria-label="Carte de localisation — 12 Rue de la Paix, Paris 2e">
+            <div class="contact-map" role="img" aria-label="Carte stylisée : adresse fictive, Paris 2e">
               <div class="contact-map-grid" aria-hidden="true"></div>
               <div class="contact-map-pin">
                 <div class="pin-dot" aria-hidden="true"></div>
-                <div class="contact-map-label">12 Rue de la Paix — Paris 2<sup>e</sup></div>
+                <div class="contact-map-label">12 rue de l'Exemple, Paris 2<sup>e</sup></div>
               </div>
             </div>
-            <!-- Lien Google Maps externe -->
-            <a
-              href="https://maps.google.com/?q=12+Rue+de+la+Paix+Paris"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--ghost"
-              style="margin-top:var(--space-sm); width:100%; justify-content:center;"
-            >
-              Ouvrir dans Google Maps <span class="btn-arrow">→</span>
-            </a>
+            <p class="map-note">Adresse fictive : la carte est une illustration.</p>
           </div>
 
-          <!-- Informations pratiques -->
           <div class="reveal reveal-delay-1">
             <p class="section-eyebrow">Informations pratiques</p>
-            <h2 id="location-title" style="margin-bottom:var(--space-md);">
+            <h2 id="location-title" class="title-spaced">
               Nous <em>trouver.</em>
             </h2>
 
-            <address>
-              <div class="contact-info-block">
+            <div class="contact-info-block">
 
-                <div class="contact-info-item">
-                  <span class="contact-info-label">Adresse</span>
-                  <span class="contact-info-value">
-                    12 Rue de la Paix<br />
-                    75002 Paris, France<br />
-                    <small style="font-size:0.75rem;opacity:0.6;">Métro Opéra — Lignes 3, 7, 8</small>
-                  </span>
-                </div>
-
-                <div class="contact-info-item">
-                  <span class="contact-info-label">Téléphone</span>
-                  <span class="contact-info-value">
-                    <a href="tel:+33142601234">+33 1 42 60 12 34</a>
-                  </span>
-                </div>
-
-                <div class="contact-info-item">
-                  <span class="contact-info-label">Email</span>
-                  <span class="contact-info-value">
-                    <a href="mailto:contact@okami-paris.fr">contact@okami-paris.fr</a>
-                  </span>
-                </div>
-
-                <div class="contact-info-item">
-                  <span class="contact-info-label">Horaires</span>
-                  <span class="contact-info-value">
-                    <table class="hours-table" aria-label="Horaires d'ouverture">
-                      <tbody>
-                        <tr>
-                          <td>Mardi – Vendredi</td>
-                          <td>19h00 – 22h30</td>
-                        </tr>
-                        <tr>
-                          <td>Samedi midi</td>
-                          <td>12h00 – 14h30</td>
-                        </tr>
-                        <tr>
-                          <td>Samedi soir</td>
-                          <td>19h00 – 23h00</td>
-                        </tr>
-                        <tr class="closed">
-                          <td>Dimanche</td>
-                          <td>Fermé</td>
-                        </tr>
-                        <tr class="closed">
-                          <td>Lundi</td>
-                          <td>Fermé</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </span>
-                </div>
-
-                <div class="contact-info-item">
-                  <span class="contact-info-label">Parking</span>
-                  <span class="contact-info-value">
-                    Parking Vendôme à 200m<br />
-                    <a href="reservation.html" data-page style="font-size:0.8rem;color:var(--color-gold);">Valet sur réservation →</a>
-                  </span>
-                </div>
-
-                <div class="contact-info-item">
-                  <span class="contact-info-label">Dress code</span>
-                  <span class="contact-info-value">Tenue élégante souhaitée</span>
-                </div>
-
-                <div class="contact-info-item">
-                  <span class="contact-info-label">Accessibilité</span>
-                  <span class="contact-info-value">Accès PMR par entrée latérale — nous informer lors de la réservation</span>
-                </div>
-
+              <div class="contact-info-item">
+                <span class="contact-info-label">Adresse</span>
+                <address class="contact-info-value">
+                  12 rue de l'Exemple<br />
+                  75002 Paris, France (adresse fictive)
+                </address>
               </div>
-            </address>
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">Téléphone</span>
+                <div class="contact-info-value">
+                  <a href="tel:+33199001234">01 99 00 12 34</a>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">Email</span>
+                <div class="contact-info-value">
+                  <a href="mailto:contact@example.com">contact@example.com</a>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">Horaires</span>
+                <div class="contact-info-value">
+                  <table class="hours-table">
+                    <caption class="visually-hidden">Horaires d'ouverture</caption>
+                    <tbody>
+                      <tr><td>Mardi – Vendredi</td><td>19h00 – 22h30</td></tr>
+                      <tr><td>Samedi midi</td><td>12h00 – 14h30</td></tr>
+                      <tr><td>Samedi soir</td><td>19h00 – 23h00</td></tr>
+                      <tr class="closed"><td>Dimanche</td><td>Fermé</td></tr>
+                      <tr class="closed"><td>Lundi</td><td>Fermé</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">Tenue</span>
+                <div class="contact-info-value">Tenue élégante souhaitée</div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-label">Accessibilité</span>
+                <div class="contact-info-value">Accès PMR par l'entrée latérale. Précisez-le dans le message de votre réservation.</div>
+              </div>
+
+            </div>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- Accès transports -->
+    <!-- Accès -->
     <section id="acces" class="section section--dark" aria-labelledby="acces-title">
       <div class="container">
         <div class="section-header centered">
           <p class="section-eyebrow reveal">Comment venir</p>
-          <h2 id="acces-title" class="reveal reveal-delay-1">Accès <em>&amp; transports.</em></h2>
+          <h2 id="acces-title" class="reveal reveal-delay-1">Accès <em>et transports.</em></h2>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--color-border); margin-top:var(--space-md);">
-
-          <div class="reveal" style="background:var(--color-dark-2); padding:var(--space-md); text-align:center;">
-            <div style="font-size:2rem; color:var(--color-gold); margin-bottom:var(--space-sm);" aria-hidden="true">◎</div>
-            <h3 style="font-family:var(--font-display);font-weight:300;font-size:1.2rem;color:var(--color-white);margin-bottom:0.5rem;">Métro</h3>
-            <p style="font-size:0.83rem;">
-              Station <strong style="color:var(--color-white);font-weight:300;">Opéra</strong><br />
-              Lignes 3, 7 et 8<br />
-              2 minutes à pied
-            </p>
+        <div class="transport-grid">
+          <div class="transport-card reveal">
+            <div class="transport-icon" aria-hidden="true">◎</div>
+            <h3>Métro</h3>
+            <p>Station à 2 minutes à pied</p>
           </div>
-
-          <div class="reveal reveal-delay-1" style="background:var(--color-dark-2); padding:var(--space-md); text-align:center;">
-            <div style="font-size:2rem; color:var(--color-gold); margin-bottom:var(--space-sm);" aria-hidden="true">◈</div>
-            <h3 style="font-family:var(--font-display);font-weight:300;font-size:1.2rem;color:var(--color-white);margin-bottom:0.5rem;">RER</h3>
-            <p style="font-size:0.83rem;">
-              Station <strong style="color:var(--color-white);font-weight:300;">Auber</strong><br />
-              Ligne A<br />
-              5 minutes à pied
-            </p>
+          <div class="transport-card reveal reveal-delay-1">
+            <div class="transport-icon" aria-hidden="true">◈</div>
+            <h3>RER</h3>
+            <p>Station à 5 minutes à pied</p>
           </div>
-
-          <div class="reveal reveal-delay-2" style="background:var(--color-dark-2); padding:var(--space-md); text-align:center;">
-            <div style="font-size:2rem; color:var(--color-gold); margin-bottom:var(--space-sm);" aria-hidden="true">◇</div>
-            <h3 style="font-family:var(--font-display);font-weight:300;font-size:1.2rem;color:var(--color-white);margin-bottom:0.5rem;">Voiture</h3>
-            <p style="font-size:0.83rem;">
-              <strong style="color:var(--color-white);font-weight:300;">Parking Vendôme</strong><br />
-              Place Vendôme<br />
-              Service valet disponible
-            </p>
+          <div class="transport-card reveal reveal-delay-2">
+            <div class="transport-icon" aria-hidden="true">◇</div>
+            <h3>Voiture</h3>
+            <p>Parking public à proximité</p>
           </div>
-
         </div>
       </div>
     </section>
@@ -221,25 +172,19 @@
 
           <div class="reveal">
             <p class="section-eyebrow">Formulaire</p>
-            <h2 id="form-title" style="margin-bottom:var(--space-sm);">
+            <h2 id="form-title" class="title-spaced-sm">
               Écrivez-<em>nous.</em>
             </h2>
-            <p>Pour toute demande non urgente — événements, presse, partenariats, recrutement. Pour une réservation, utilisez <a href="reservation.html" style="color:var(--color-gold);" data-page>notre formulaire dédié</a>.</p>
+            <p>
+              Pour toute demande non urgente : événements, presse, partenariats, recrutement.
+              Pour une réservation, utilisez <a href="reservation.html" class="link-gold" data-page>le formulaire dédié</a>.
+            </p>
 
-            <div style="margin-top:var(--space-md); display:flex; flex-direction:column; gap:var(--space-sm);">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span style="color:var(--color-gold); font-size:1rem;" aria-hidden="true">◎</span>
-                <span style="font-size:0.85rem; color:var(--color-text-muted);">Réponse garantie sous 48 heures ouvrées</span>
-              </div>
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span style="color:var(--color-gold); font-size:1rem;" aria-hidden="true">◈</span>
-                <span style="font-size:0.85rem; color:var(--color-text-muted);">Disponible en français et anglais</span>
-              </div>
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span style="color:var(--color-gold); font-size:1rem;" aria-hidden="true">◇</span>
-                <span style="font-size:0.85rem; color:var(--color-text-muted);">Demandes presse : presse@okami-paris.fr</span>
-              </div>
-            </div>
+            <ul class="contact-notes">
+              <li><span aria-hidden="true">◎</span> Réponse sous 48 heures ouvrées</li>
+              <li><span aria-hidden="true">◈</span> Disponible en français et en anglais</li>
+              <li><span aria-hidden="true">◇</span> Presse : presse@example.com</li>
+            </ul>
           </div>
 
           <div class="reveal reveal-delay-1">
@@ -259,42 +204,35 @@
 
                 <div class="form-group">
                   <label for="contactEmail">Email *</label>
-                  <input type="email" id="contactEmail" name="email" class="form-control" placeholder="jean@exemple.fr" autocomplete="email" required />
+                  <input type="email" id="contactEmail" name="email" class="form-control" placeholder="jean@example.com" autocomplete="email" required />
                 </div>
 
                 <div class="form-group">
                   <label for="contactSubject">Sujet *</label>
                   <select id="contactSubject" name="subject" class="form-control" required>
                     <option value="">Sélectionner…</option>
-                    <option value="evenement">Événement / Privatisation</option>
+                    <option value="evenement">Événement / privatisation</option>
                     <option value="presse">Demande presse</option>
                     <option value="recrutement">Recrutement</option>
-                    <option value="partenariat">Partenariat / Fournisseur</option>
+                    <option value="partenariat">Partenariat / fournisseur</option>
                     <option value="autre">Autre</option>
                   </select>
                 </div>
 
                 <div class="form-group">
                   <label for="contactMessage">Message *</label>
-                  <textarea
-                    id="contactMessage"
-                    name="message"
-                    class="form-control"
-                    rows="5"
-                    placeholder="Décrivez votre demande en quelques lignes…"
-                    style="resize:vertical; min-height:120px;"
-                    required
-                  ></textarea>
+                  <textarea id="contactMessage" name="message" class="form-control form-control--textarea" rows="5"
+                    placeholder="Décrivez votre demande en quelques lignes…" required></textarea>
                 </div>
 
                 <div class="form-submit">
                   <button type="submit" id="contactSubmitBtn" class="btn btn--primary btn--large">
-                    Envoyer le message <span class="btn-arrow">→</span>
+                    Envoyer le message <span class="btn-arrow" aria-hidden="true">→</span>
                   </button>
                 </div>
 
-                <p class="form-note">* Champs obligatoires. Réponse sous 48h ouvrées.</p>
-                <div id="contactFormMessage" class="form-message" role="alert" aria-live="assertive"></div>
+                <p class="form-note">* Champs obligatoires. Démonstration : aucun message n'est envoyé.</p>
+                <div id="contactFormMessage" class="form-message" role="status"></div>
 
               </form>
             </div>
@@ -306,41 +244,46 @@
 
   </main>
 
-  <footer role="contentinfo">
+  <footer>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
-          <p>L'excellence culinaire, sans compromis.<br />Deux étoiles Michelin. Paris, France.</p>
+          <a href="index.html" class="nav-logo" data-page>Ō<span>K</span>AMI</a>
+          <p>L'excellence culinaire, sans compromis.<br />Paris, France.</p>
         </div>
         <div class="footer-col">
           <h5>Navigation</h5>
           <ul>
-            <li><a href="about.html">Notre histoire</a></li>
-            <li><a href="chef.html">Le Chef</a></li>
+            <li><a href="about.html" data-page>Notre histoire</a></li>
+            <li><a href="chef.html" data-page>Le Chef</a></li>
             <li><a href="menu.html" data-page>Menu</a></li>
             <li><a href="gallery.html" data-page>Galerie</a></li>
             <li><a href="events.html" data-page>Événements</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
             <li><a href="reservation.html" data-page>Réservation</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h5>Horaires</h5>
-          <address>Mar – Ven : 19h – 22h30<br /><br />Samedi : 12h – 14h30 &amp; 19h – 23h00<br /><br />Dim &amp; Lun : Fermé</address>
+          <p>
+            Mar – Ven : 19h – 22h30<br /><br />
+            Samedi : 12h – 14h30<br />
+            &amp; 19h – 23h00<br /><br />
+            Dim &amp; Lun : fermé
+          </p>
         </div>
         <div class="footer-col">
           <h5>Contact</h5>
           <address>
-            12 Rue de la Paix, 75002 Paris<br /><br />
-            <a href="tel:+33142601234">+33 1 42 60 12 34</a><br />
-            <a href="mailto:contact@okami-paris.fr">contact@okami-paris.fr</a>
+            12 rue de l'Exemple, 75002 Paris (adresse fictive)<br /><br />
+            <a href="tel:+33199001234">01 99 00 12 34</a><br />
+            <a href="mailto:contact@example.com">contact@example.com</a>
           </address>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2025 ŌKAMI — Tous droits réservés.</p>
-        <p>Conçu avec rigueur &amp; ambition.</p>
+        <p>© 2026 ŌKAMI</p>
+        <p>Site de démonstration : restaurant fictif.</p>
       </div>
     </div>
   </footer>

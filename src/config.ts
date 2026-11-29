@@ -1,35 +1,26 @@
 /**
- * config.js — Central configuration for ŌKAMI website.
- * Single source of truth for URLs, timings, thresholds.
- * Import this module wherever a value is needed — never hardcode.
+ * config.ts : réglages communs du site.
+ * Un seul endroit pour les chemins, les durées et les seuils.
+ * Chargé en type="module" par les autres fichiers.
  */
 
 export const CONFIG = {
-
-  /* Data */
+  /* Données */
   MENU_URL: 'data/menu.json',
 
-  /* UI timings (ms) */
-  TOAST_DURATION:      3500,
-  PAGE_TRANSITION:      300,
-  SUBMIT_SIMULATION:   1400,
+  /* Durées en millisecondes */
+  TOAST_DURATION: 3500, // affichage d'un message
+  PAGE_TRANSITION: 300, // fondu avant de changer de page
+  SUBMIT_SIMULATION: 1400, // délai de l'envoi simulé du formulaire
 
-  /* Layout */
-  SCROLL_OFFSET:         80,   // navbar height in px
-  NAVBAR_SCROLL_TRIGGER: 60,   // px before navbar gets .scrolled
+  /* Mise en page */
+  SCROLL_OFFSET: 80, // hauteur de la barre de navigation, en px
+  NAVBAR_SCROLL_TRIGGER: 60, // défilement (px) à partir duquel la barre devient opaque
 
-  /* Reveal observer */
-  REVEAL_THRESHOLD:    0.12,
+  /* Apparition au scroll : part de l'élément visible pour déclencher l'effet */
+  REVEAL_THRESHOLD: 0.12,
 
-  /* Form */
-  MIN_NAME_LENGTH:        2,
-  MAX_GUESTS:            20,
-
-  /* Image fallback */
-  FALLBACK_IMAGE: 'assets/images/fallback.jpg',
-
-  /* Contact */
-  PHONE:   '+33 1 42 60 12 34',
-  EMAIL:   'contact@okami-paris.fr',
-  ADDRESS: '12 Rue de la Paix, 75002 Paris',
-};
+  /* Formulaire */
+  MIN_NAME_LENGTH: 2,
+  MAX_GUESTS: 20,
+} as const;

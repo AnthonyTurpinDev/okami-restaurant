@@ -1,186 +1,225 @@
 /**
- * main.js — Global UI behaviors: navbar, reveal, scroll, toast, cursor.
- * Runs on every page. Imported as type="module" in HTML.
+ * main.ts : comportements communs à toutes les pages.
+ * Barre de navigation, apparition au scroll, parallax, toast, transitions, curseur.
+ * Chargé en type="module" dans les pages HTML.
  */
 
 import { CONFIG } from './config.js';
 
-/* Navbar — becomes opaque when user scrolls past trigger threshold */
+// true si le visiteur a demandé moins d'animations dans son système
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Barre de navigation ---------- */
+
 const navbar = document.getElementById('navbar');
 
-function handleNavbarScroll() {
+// La barre devient opaque quand on a assez défilé
+function handleNavbarScroll(): void {
   navbar?.classList.toggle('scrolled', window.scrollY > CONFIG.NAVBAR_SCROLL_TRIGGER);
 }
 
 window.addEventListener('scroll', handleNavbarScroll, { passive: true });
 handleNavbarScroll();
 
-/* Active nav link — highlights anchor matching the visible section */
-const sections   = document.querySelectorAll<HTMLElement>('section[id]');
+/* ---------- Lien actif selon la section visible ---------- */
+
+const sections = document.querySelectorAll<HTMLElement>('section[id]');
 const navAnchors = document.querySelectorAll<HTMLElement>('.nav-links a[href^="#"]');
 
-function highlightActiveNav() {
+function highlightActiveNav(): void {
   const scrollPos = window.scrollY + CONFIG.SCROLL_OFFSET + 40;
-  sections.forEach(section => {
-    const inView = scrollPos >= section.offsetTop &&
-                   scrollPos < section.offsetTop + section.offsetHeight;
+
+  sections.forEach((section) => {
+    const inView =
+      scrollPos >= section.offsetTop &&
+      scrollPos < section.offsetTop + section.offsetHeight;
+
     if (inView) {
-      navAnchors.forEach(a => a.classList.remove('active'));
-      document.querySelector<HTMLElement>(`.nav-links a[href="#${section.id}"]`)
-              ?.classList.add('active');
+      navAnchors.forEach((a) => a.classList.remove('active'));
+      document
+        .querySelector(`.nav-links a[href="#${section.id}"]`)
+        ?.classList.add('active');
     }
   });
 }
 
 window.addEventListener('scroll', highlightActiveNav, { passive: true });
 
-/* Hamburger — toggles mobile menu open/closed, locks body scroll */
-const Hamburger = (() => {
-  const btn  = document.getElementById('hamburger');
-  const menu = document.getElementById('mobileMenu');
+/* ---------- Menu mobile (hamburger) ---------- */
 
-  function toggle(open: boolean) {
-    btn?.classList.toggle('open', open);
-    menu?.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-    btn?.setAttribute('aria-expanded', String(open));
-  }
+const hamburgerBtn = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
 
-  function init() {
-    btn?.addEventListener('click', () => toggle(!btn.classList.contains('open')));
-    menu?.querySelectorAll<HTMLElement>('a').forEach(a => a.addEventListener('click', () => toggle(false)));
-  }
+// Ouvre ou ferme le menu, bloque le défilement de la page quand il est ouvert
+function toggleMobileMenu(open: boolean): void {
+  hamburgerBtn?.classList.toggle('open', open);
+  mobileMenu?.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+  hamburgerBtn?.setAttribute('aria-expanded', String(open));
+}
 
-  return { init };
-})();
+hamburgerBtn?.addEventListener('click', () => {
+  const isOpen = hamburgerBtn.classList.contains('open');
+  toggleMobileMenu(!isOpen);
+});
 
-Hamburger.init();
+// Un clic sur un lien ferme le menu
+mobileMenu?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => toggleMobileMenu(false));
+});
 
-/* Reveal — fades elements in when they enter the viewport */
-const Reveal = (() => {
-  const observer = new IntersectionObserver(
-    entries => entries.forEach(entry => {
+// La touche Échap ferme aussi le menu
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') toggleMobileMenu(false);
+});
+
+/* ---------- Apparition des éléments au scroll ---------- */
+
+// Ajoute la classe "visible" quand un élément entre dans l'écran
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        revealObserver.unobserve(entry.target);
       }
-    }),
-    { threshold: CONFIG.REVEAL_THRESHOLD }
-  );
+    });
+  },
+  { threshold: CONFIG.REVEAL_THRESHOLD }
+);
 
-  function init() {
-    document.querySelectorAll<HTMLElement>('.reveal').forEach(el => observer.observe(el));
-  }
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-  return { init, observer };
-})();
+// Utilisé par menu.ts pour les cartes créées après le chargement
+const Reveal = { observer: revealObserver };
 
-Reveal.init();
-export { Reveal };
+/* ---------- Image du hero : zoom au chargement, léger parallax ---------- */
 
-/* Hero background — subtle parallax on scroll, zoom-out on load */
 const heroBg = document.querySelector<HTMLElement>('.hero-bg');
 
 if (heroBg) {
   window.addEventListener('load', () => heroBg.classList.add('loaded'));
-  window.addEventListener('scroll', () => {
-    if (window.scrollY < window.innerHeight) {
-      heroBg.style.transform = `translateY(${window.scrollY * 0.3}px) scale(1)`;
-    }
-  }, { passive: true });
+
+  if (!reduceMotion) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (window.scrollY < window.innerHeight) {
+          heroBg.style.transform = `translateY(${window.scrollY * 0.3}px) scale(1)`;
+        }
+      },
+      { passive: true }
+    );
+  }
 }
 
-/* Smooth scroll — intercepts anchor clicks and scrolls with navbar offset */
-document.querySelectorAll<HTMLElement>('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', e => {
+/* ---------- Défilement fluide vers les ancres ---------- */
+
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', (event) => {
     const href = anchor.getAttribute('href');
     if (!href || href === '#') return;
-    const target = document.querySelector<HTMLElement>(href);
+
+    const target = document.querySelector(href);
     if (!target) return;
-    e.preventDefault();
+
+    event.preventDefault();
     window.scrollTo({
       top: target.getBoundingClientRect().top + window.scrollY - CONFIG.SCROLL_OFFSET,
-      behavior: 'smooth',
+      behavior: reduceMotion ? 'auto' : 'smooth',
     });
   });
 });
 
-/* Toast — shows a brief status message at the bottom of the screen */
-const Toast = (() => {
-  const el = document.getElementById('toast');
+/* ---------- Toast : petit message en bas de l'écran ---------- */
 
-  function show(message: string, duration: number = CONFIG.TOAST_DURATION) {
-    if (!el) return;
-    el.textContent = message;
-    el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), duration);
-  }
+const toastEl = document.getElementById('toast');
+let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
-  return { show };
-})();
+function showToast(message: string, duration: number = CONFIG.TOAST_DURATION): void {
+  if (!toastEl) return;
 
-window.showToast = Toast.show;
-export { Toast };
+  // On annule le minuteur précédent pour ne pas fermer le nouveau message trop tôt
+  clearTimeout(toastTimer);
 
-/* Page transition — fades out before navigating to a new page */
-document.querySelectorAll<HTMLElement>('a[data-page]').forEach(link => {
-  link.addEventListener('click', e => {
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
+}
+
+const Toast = { show: showToast };
+
+/* ---------- Transition entre les pages ---------- */
+
+// Fondu d'entrée à l'ouverture de la page
+window.addEventListener('DOMContentLoaded', () => {
+  if (reduceMotion) return;
+
+  document.body.style.opacity = '0';
+  document.body.style.transition = 'opacity 0.5s ease';
+  requestAnimationFrame(() => {
+    document.body.style.opacity = '1';
+  });
+});
+
+// Fondu de sortie avant de changer de page
+document.querySelectorAll<HTMLAnchorElement>('a[data-page]').forEach((link) => {
+  link.addEventListener('click', (event) => {
     const href = link.getAttribute('href');
     if (!href || href.startsWith('#')) return;
-    e.preventDefault();
-    document.body.style.cssText = 'opacity:0; transition:opacity 0.3s ease';
-    setTimeout(() => { window.location.href = href; }, CONFIG.PAGE_TRANSITION);
+
+    event.preventDefault();
+
+    if (!reduceMotion) {
+      document.body.style.transition = 'opacity 0.3s ease';
+      document.body.style.opacity = '0';
+    }
+
+    setTimeout(() => {
+      window.location.href = href;
+    }, reduceMotion ? 0 : CONFIG.PAGE_TRANSITION);
   });
 });
 
-window.addEventListener('DOMContentLoaded', () => {
-  document.body.style.cssText = 'opacity:0; transition:opacity 0.5s ease';
-  requestAnimationFrame(() => { document.body.style.opacity = '1'; });
+// Retour en arrière : le navigateur peut réafficher la page figée en transparence
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) document.body.style.opacity = '1';
 });
 
-/* Cursor dot — gold dot that follows the mouse on desktop hover devices */
-const CursorDot = (() => {
-  function init() {
-    if (!window.matchMedia('(hover: hover)').matches) return;
+/* ---------- Point doré qui suit la souris ---------- */
 
-    const dot = document.createElement('div');
-    dot.id = 'cursor-dot';
-    dot.style.cssText = `
-      position:fixed; width:6px; height:6px;
-      background:var(--color-gold); border-radius:50%;
-      pointer-events:none; z-index:9999;
-      transform:translate(-50%,-50%);
-      transition:transform 0.1s ease, opacity 0.3s ease;
-      opacity:0;
-    `;
-    document.body.appendChild(dot);
+function initCursorDot(): void {
+  // Uniquement sur les appareils avec une vraie souris
+  if (reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
 
-    window.addEventListener('mousemove', e => {
-      dot.style.left    = `${e.clientX}px`;
-      dot.style.top     = `${e.clientY}px`;
-      dot.style.opacity = '1';
-    });
+  const dot = document.createElement('div');
+  dot.id = 'cursor-dot';
+  dot.style.cssText = `
+    position:fixed; width:6px; height:6px;
+    background:var(--color-gold); border-radius:50%;
+    pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:transform 0.1s ease, opacity 0.3s ease;
+    opacity:0;
+  `;
+  document.body.appendChild(dot);
 
-    document.querySelectorAll<HTMLElement>('a, button, .menu-card').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        dot.style.transform = 'translate(-50%,-50%) scale(3)';
-        dot.style.opacity   = '0.4';
-      });
-      el.addEventListener('mouseleave', () => {
-        dot.style.transform = 'translate(-50%,-50%) scale(1)';
-        dot.style.opacity   = '1';
-      });
-    });
-  }
+  window.addEventListener('mousemove', (event) => {
+    dot.style.left = `${event.clientX}px`;
+    dot.style.top = `${event.clientY}px`;
+    dot.style.opacity = '1';
+  });
 
-  return { init };
-})();
+  // Un seul écouteur : fonctionne aussi sur les éléments créés plus tard
+  document.addEventListener('mouseover', (event) => {
+    const target = event.target as Element;
+    const onInteractive = target.closest('a, button, .menu-card') !== null;
 
-CursorDot.init();
-// ts-fix : déclaration de la fonction globale
-declare global {
-  interface Window {
-    showToast: (message: string, duration?: number) => void;
-  }
+    dot.style.transform = `translate(-50%,-50%) scale(${onInteractive ? 3 : 1})`;
+    dot.style.opacity = onInteractive ? '0.4' : '1';
+  });
 }
-export {};
+
+initCursorDot();
+
+export { Reveal, Toast };
