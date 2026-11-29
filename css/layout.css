@@ -498,7 +498,8 @@ footer {
   transition: color var(--duration-fast);
 }
 .footer-col li a:hover { color: var(--color-white); }
-.footer-col address {
+.footer-col address,
+.footer-col p {
   font-style: normal;
   font-size: 0.85rem;
   color: var(--color-text-muted);
@@ -527,3 +528,9 @@ footer {
   0%, 100% { transform: scaleY(1); opacity: 1; }
   50%       { transform: scaleY(0.6); opacity: 0.4; }
 }
+/* Adresse sans italique, page courante, défilement sous la barre fixe */
+address { font-style: normal; }
+.nav-mobile a[aria-current="page"] { color: var(--color-gold); }
+.footer-col li a[aria-current="page"] { color: var(--color-white); }
+html { scroll-padding-top: 80px; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
