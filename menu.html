@@ -3,122 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Menu ŌKAMI — Entrées, plats, desserts et carte des vins. Gastronomie française d'exception à Paris." />
-  <title>Menu — ŌKAMI Restaurant Gastronomique</title>
+  <meta name="description" content="Menu de ŌKAMI, restaurant fictif créé pour un projet de démonstration : entrées, plats, desserts, chargés depuis un fichier JSON." />
+  <title>Menu | ŌKAMI</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" />
 
-  <link rel="stylesheet" href="../src/css/style.css" />
-  <link rel="stylesheet" href="../src/css/layout.css" />
-  <link rel="stylesheet" href="../src/css/components.css" />
-  <link rel="stylesheet" href="../src/css/responsive.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
 
-  <!-- ─── NAVBAR ─────────────────────────── -->
+  <a href="#main" class="skip-link">Aller au contenu</a>
+
   <nav id="navbar" aria-label="Navigation principale">
-    <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
+    <a href="index.html" class="nav-logo" data-page>Ō<span>K</span>AMI</a>
     <ul class="nav-links" role="list">
-      <li><a href="index.html#concept">Concept</a></li>
-      <li><a href="index.html#chef">Le Chef</a></li>
-      <li><a href="index.html#gallery">Galerie</a></li>
-      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="about.html" data-page>Notre histoire</a></li>
+      <li><a href="chef.html" data-page>Le Chef</a></li>
+      <li><a href="menu.html" class="active" aria-current="page">Menu</a></li>
+      <li><a href="gallery.html" data-page>Galerie</a></li>
+      <li><a href="events.html" data-page>Événements</a></li>
+      <li><a href="contact.html" data-page>Contact</a></li>
       <li><a href="reservation.html" class="nav-reserve" data-page>Réserver</a></li>
     </ul>
-    <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
-  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true">
-    <a href="index.html">Accueil</a>
-    <a href="index.html#concept">Concept</a>
-    <a href="index.html#chef">Le Chef</a>
-    <a href="menu.html">Menu</a>
-    <a href="reservation.html">Réserver</a>
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu mobile">
+    <a href="index.html" data-page>Accueil</a>
+    <a href="about.html" data-page>Notre histoire</a>
+    <a href="chef.html" data-page>Le Chef</a>
+    <a href="menu.html" aria-current="page">Menu</a>
+    <a href="gallery.html" data-page>Galerie</a>
+    <a href="events.html" data-page>Événements</a>
+    <a href="contact.html" data-page>Contact</a>
+    <a href="reservation.html" data-page>Réserver</a>
   </div>
 
-  <!-- ─── PAGE HEADER ─────────────────────── -->
   <header class="page-header">
     <div class="container--narrow">
       <p class="section-eyebrow">Cuisine de saison</p>
-      <h1 class="reveal">Notre <em>Menu</em></h1>
-      <div class="separator"><span>✦</span></div>
+      <h1 class="reveal">Notre <em>menu.</em></h1>
+      <div class="separator" aria-hidden="true"><span>✦</span></div>
       <p class="reveal reveal-delay-1">
-        Carte renouvelée selon les saisons et l'inspiration du Chef.<br />
-        Tous nos produits sont issus de producteurs partenaires sélectionnés.
+        Une carte renouvelée selon les saisons et l'inspiration du chef.<br />
+        Les produits viennent de producteurs partenaires.
       </p>
     </div>
   </header>
 
-  <!-- ─── MENU SECTION ──────────────────── -->
-  <main id="menu-main" class="section" aria-label="Carte du restaurant">
+  <main id="main" class="section">
     <div class="container">
 
-      <!-- Season note -->
-      <div style="
-        background: rgba(201,168,76,0.06);
-        border: 1px solid rgba(201,168,76,0.2);
-        border-left: 3px solid var(--color-gold);
-        padding: 1rem 1.5rem;
-        margin-bottom: var(--space-md);
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      ">
-        <span style="color:var(--color-gold); font-size:1.2rem;" aria-hidden="true">✦</span>
-        <p style="margin:0; font-size:0.82rem; color:var(--color-text-sub);">
-          <strong style="color:var(--color-gold); font-weight:400;">Menu Dégustation Printemps 2025</strong>
-          — 7 services, accords mets &amp; vins disponibles sur demande. Tarifs nets, service compris.
+      <div class="callout callout--row">
+        <span class="callout-icon" aria-hidden="true">✦</span>
+        <p>
+          <strong class="callout-title">Menu dégustation</strong> : 7 services, accords mets et vins sur demande.
+          Tarifs nets, service compris.
         </p>
       </div>
 
-      <!-- Tabs -->
       <div id="menuTabs" class="menu-tabs" role="tablist" aria-label="Catégories du menu"></div>
 
-      <!-- Panels -->
-      <div id="menuContainer" aria-live="polite"></div>
+      <div id="menuContainer"></div>
 
-      <!-- Bottom CTA -->
-      <div style="text-align:center; margin-top: var(--space-lg);" class="reveal">
-        <p style="color:var(--color-text-muted); margin-bottom:var(--space-sm); font-size:0.85rem;">
-          Allergènes et régimes spéciaux : notre équipe est à votre disposition.
-        </p>
+      <div class="menu-cta reveal">
+        <p>Allergènes et régimes particuliers : l'équipe est à votre disposition.</p>
         <a href="reservation.html" class="btn btn--primary" data-page>
-          Réserver une table <span class="btn-arrow">→</span>
+          Réserver une table <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
       </div>
 
     </div>
   </main>
 
-  <!-- ─── FOOTER ──────────────────────────── -->
   <footer>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="nav-logo">Ō<span>K</span>AMI</a>
-          <p>L'excellence culinaire, sans compromis.<br />Deux étoiles Michelin. Paris, France.</p>
+          <a href="index.html" class="nav-logo" data-page>Ō<span>K</span>AMI</a>
+          <p>L'excellence culinaire, sans compromis.<br />Paris, France.</p>
         </div>
         <div class="footer-col">
           <h5>Navigation</h5>
           <ul>
-            <li><a href="index.html#concept">Concept</a></li>
-            <li><a href="index.html#chef">Le Chef</a></li>
-            <li><a href="index.html#gallery">Galerie</a></li>
-            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html" data-page>Notre histoire</a></li>
+            <li><a href="chef.html" data-page>Le Chef</a></li>
+            <li><a href="menu.html" aria-current="page">Menu</a></li>
+            <li><a href="gallery.html" data-page>Galerie</a></li>
+            <li><a href="events.html" data-page>Événements</a></li>
+            <li><a href="contact.html" data-page>Contact</a></li>
             <li><a href="reservation.html" data-page>Réservation</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h5>Horaires</h5>
-          <address>
+          <p>
             Mar – Ven : 19h – 22h30<br /><br />
             Samedi : 12h – 14h30<br />
             &amp; 19h – 23h00<br /><br />
-            Dim &amp; Lun : Fermé
-          </address>
+            Dim &amp; Lun : fermé
+          </p>
         </div>
         <div class="footer-col">
           <h5>Contact</h5>
@@ -130,7 +121,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 ŌKAMI — Tous droits réservés.</p>
+        <p>© 2026 ŌKAMI</p>
         <p>Site de démonstration : restaurant fictif.</p>
       </div>
     </div>
@@ -138,7 +129,7 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="../src/js/main.js"></script>
-  <script type="module" src="../src/js/menu.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/menu.js"></script>
 </body>
 </html>
